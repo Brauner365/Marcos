@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Marcos Georgiou — Transformation Opportunity Tracker</title>
+<title>Marcos Georgiou — Intelligence Tracker</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -17,6 +17,7 @@
   --red:#A32D2D;--redl:#FCEBEB;--redk:#791F1F;
   --teal:#0F6E56;--teall:#E1F5EE;--tealk:#085041;
   --coral:#993C1D;--corall:#FAECE7;--coralk:#4A1B0C;
+  --purple:#5B21B6;--purplel:#EDE9FE;--purplek:#3B0D9A;
   --r:10px;--rs:6px
 }
 body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;font-size:14px;line-height:1.6}
@@ -24,16 +25,20 @@ header{background:var(--s);border-bottom:.5px solid var(--br);padding:.85rem 1.2
 .av{width:38px;height:38px;border-radius:50%;background:var(--bluel);color:var(--bluek);display:flex;align-items:center;justify-content:center;font-weight:500;font-size:12px;flex-shrink:0}
 header h1{font-size:15px;font-weight:500}
 header p{font-size:11px;color:var(--txm)}
-.sbar{display:flex;gap:1px;background:var(--br);border-bottom:.5px solid var(--br)}
-.st{background:var(--s);padding:.6rem .9rem;flex:1;text-align:center;min-width:60px}
+.hright{display:flex;gap:8px;align-items:center;margin-left:auto}
+.refresh-info{font-size:11px;color:var(--txf);white-space:nowrap}
+.new-badge{background:var(--red);color:#fff;font-size:10px;font-weight:600;padding:2px 7px;border-radius:20px;animation:pulse2 2s infinite}
+@keyframes pulse2{0%,100%{opacity:1}50%{opacity:.6}}
+.sbar{display:flex;gap:1px;background:var(--br);border-bottom:.5px solid var(--br);overflow-x:auto}
+.st{background:var(--s);padding:.6rem .9rem;flex:1;text-align:center;min-width:55px}
 .sn{font-size:17px;font-weight:500}.sl{font-size:10px;color:var(--txm);margin-top:1px}
-.main{display:grid;grid-template-columns:1fr 360px;min-height:calc(100vh - 118px)}
-.left{padding:1rem;overflow-y:auto}
-.right{border-left:.5px solid var(--br);background:var(--s);display:flex;flex-direction:column;overflow:hidden}
-.ph{padding:.85rem 1rem;border-bottom:.5px solid var(--br);display:flex;align-items:center;gap:8px}
-.ph h2{font-size:13px;font-weight:500;flex:1}
+.main{display:grid;grid-template-columns:1fr 370px;min-height:calc(100vh - 118px)}
+.left{padding:1rem;overflow-y:auto;max-height:calc(100vh - 118px)}
+.right{border-left:.5px solid var(--br);background:var(--s);display:flex;flex-direction:column;overflow:hidden;max-height:calc(100vh - 118px)}
+.ph{padding:.85rem 1rem;border-bottom:.5px solid var(--br);display:flex;align-items:center;gap:8px;flex-shrink:0}
+.ph h2{font-size:13px;font-weight:500;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tb{display:flex;gap:6px;margin-bottom:.85rem;flex-wrap:wrap;align-items:center}
-.tb input[type=text]{flex:1;min-width:150px;padding:6px 10px;border:.5px solid var(--brk);border-radius:var(--rs);background:var(--s);font-size:13px;color:var(--tx);outline:none}
+.tb input[type=text]{flex:1;min-width:130px;padding:6px 10px;border:.5px solid var(--brk);border-radius:var(--rs);background:var(--s);font-size:13px;color:var(--tx);outline:none}
 .tb input[type=text]:focus{border-color:var(--blue)}
 select{padding:6px 9px;border:.5px solid var(--brk);border-radius:var(--rs);background:var(--s);font-size:12px;color:var(--tx);cursor:pointer}
 button{padding:6px 12px;border:.5px solid var(--brk);border-radius:var(--rs);background:var(--s);font-size:12px;color:var(--tx);cursor:pointer;display:flex;align-items:center;gap:5px;transition:background .1s;white-space:nowrap}
@@ -42,9 +47,11 @@ button.pr{background:var(--blue);color:#fff;border-color:var(--blue)}
 button.pr:hover{background:var(--bluek)}
 button:disabled{opacity:.5;cursor:default}
 .jl{display:flex;flex-direction:column;gap:7px}
-.card{background:var(--s);border:.5px solid var(--br);border-radius:var(--r);padding:.9rem 1rem;cursor:pointer;transition:border-color .12s}
+.card{background:var(--s);border:.5px solid var(--br);border-radius:var(--r);padding:.9rem 1rem;cursor:pointer;transition:border-color .12s;position:relative}
 .card:hover{border-color:var(--brk)}
 .card.sel{border-color:var(--blue);box-shadow:0 0 0 2px var(--bluel)}
+.card.isnew{border-color:var(--red)}
+.new-dot{position:absolute;top:10px;right:10px;width:8px;height:8px;border-radius:50%;background:var(--red);animation:pulse2 2s infinite}
 .ct{display:flex;gap:9px;align-items:flex-start}
 .cn{width:22px;height:22px;border-radius:50%;background:var(--s2);color:var(--txf);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:500;flex-shrink:0;margin-top:2px}
 .ti{font-size:13px;font-weight:500;margin-bottom:1px}
@@ -58,23 +65,26 @@ button:disabled{opacity:.5;cursor:default}
 .gy{background:var(--s2);color:var(--txm)}
 .te{background:var(--teall);color:var(--tealk)}
 .cr{background:var(--corall);color:var(--coralk)}
-.cf{display:flex;align-items:center;gap:6px;margin-top:8px}
+.pu{background:var(--purplel);color:var(--purplek)}
+.cf{display:flex;align-items:center;gap:6px;margin-top:8px;flex-wrap:wrap}
 .rc{flex:1;overflow-y:auto;padding:.85rem 1rem}
 .emp{display:flex;flex-direction:column;align-items:center;justify-content:center;height:200px;gap:8px;color:var(--txf);text-align:center}
-.emp i{font-size:30px}
-.emp p{font-size:12px}
+.emp i{font-size:30px}.emp p{font-size:12px}
 .sl2{font-size:10px;font-weight:500;color:var(--txf);text-transform:uppercase;letter-spacing:.06em;margin:1rem 0 .4rem}
+.sl2:first-child{margin-top:0}
 .con{border:.5px solid var(--br);border-radius:var(--r);padding:.8rem;margin-bottom:8px}
 .ctp{display:flex;align-items:center;gap:9px;margin-bottom:8px}
 .cav{width:34px;height:34px;border-radius:50%;background:var(--greenl);color:var(--greenk);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;flex-shrink:0}
-.cnm{font-size:13px;font-weight:500}
-.cro{font-size:11px;color:var(--txm)}
+.cnm{font-size:13px;font-weight:500}.cro{font-size:11px;color:var(--txm)}
 .cli{font-size:11px;display:flex;align-items:center;gap:6px;padding:3px 0}
 .cli a{color:var(--blue);text-decoration:none}
-.comp{border-top:.5px solid var(--br);padding:.85rem 1rem}
+.cli a:hover{text-decoration:underline}
+.comp{border-top:.5px solid var(--br);padding:.85rem 1rem;flex-shrink:0}
 .comp h3{font-size:12px;font-weight:500;margin-bottom:7px}
-textarea{width:100%;min-height:90px;padding:7px 9px;border:.5px solid var(--brk);border-radius:var(--rs);font-size:11px;font-family:inherit;resize:vertical;background:var(--s);color:var(--tx);line-height:1.5}
+textarea{width:100%;min-height:80px;padding:7px 9px;border:.5px solid var(--brk);border-radius:var(--rs);font-size:11px;font-family:inherit;resize:vertical;background:var(--s);color:var(--tx);line-height:1.5}
 textarea:focus{outline:none;border-color:var(--blue)}
+.notes-box{width:100%;padding:7px 9px;border:.5px solid var(--br);border-radius:var(--rs);font-size:11px;font-family:inherit;resize:vertical;background:var(--s2);color:var(--tx);line-height:1.5;min-height:54px}
+.notes-box:focus{outline:none;border-color:var(--blue);background:var(--s)}
 .dots{display:flex;gap:3px;align-items:center}
 .dots span{width:5px;height:5px;border-radius:50%;background:var(--txf);animation:dp 1.2s ease-in-out infinite}
 .dots span:nth-child(2){animation-delay:.2s}.dots span:nth-child(3){animation-delay:.4s}
@@ -83,58 +93,140 @@ textarea:focus{outline:none;border-color:var(--blue)}
 .af.open{display:block}
 .fr{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:7px}
 .fr.full{grid-template-columns:1fr}
+.fr.three{grid-template-columns:1fr 1fr 1fr}
 .fr label{font-size:11px;color:var(--txm);margin-bottom:2px;display:block}
 .fr input,.fr select,.fr textarea{padding:6px 9px;border:.5px solid var(--brk);border-radius:var(--rs);font-size:12px;font-family:inherit;background:var(--s);color:var(--tx);width:100%}
 .fr textarea{min-height:54px;resize:vertical}
-.urgency-bar{height:3px;border-radius:2px;margin-top:8px}
-.urgency-hot{background:var(--red)}
-.urgency-warm{background:var(--amber)}
-.urgency-cool{background:var(--blue)}
-@media(max-width:680px){.main{grid-template-columns:1fr}.right{border-left:none;border-top:.5px solid var(--br)}}
+.ub{height:3px;border-radius:2px;margin-top:8px}
+.ub-hot{background:var(--red)}.ub-warm{background:var(--amber)}.ub-cool{background:var(--blue)}
+.loading-overlay{display:flex;flex-direction:column;align-items:center;justify-content:center;height:300px;gap:12px;color:var(--txm)}
+.loading-overlay p{font-size:13px}
+@media(max-width:720px){.main{grid-template-columns:1fr}.right{border-left:none;border-top:.5px solid var(--br);max-height:none}}
 </style>
 </head>
 <body>
 <header>
   <div class="av">MG</div>
   <div>
-    <h1>Marcos Georgiou — Transformation Opportunity Tracker</h1>
-    <p>Turnarounds · Distressed acquisitions · Scale-up transformation · PE value creation · UK F&amp;B</p>
+    <h1>Marcos Georgiou — Intelligence Tracker</h1>
+    <p id="hSub">Turnarounds · Distressed · Scale-up · PE value creation · UK &amp; Europe</p>
   </div>
-  <button onclick="toggleAdd()" style="margin-left:auto" id="addBtn"><i class="ti ti-plus" aria-hidden="true"></i> Add</button>
+  <div class="hright">
+    <span class="refresh-info" id="lastUp">Loading...</span>
+    <span class="new-badge" id="newBadge" style="display:none">0 new</span>
+    <button onclick="toggleAdd()" id="addBtn"><i class="ti ti-plus" aria-hidden="true"></i> Add</button>
+  </div>
 </header>
+
 <div class="sbar">
   <div class="st"><div class="sn" id="sT" style="color:var(--blue)">0</div><div class="sl">Total</div></div>
   <div class="st"><div class="sn" id="sN" style="color:var(--txm)">0</div><div class="sl">To contact</div></div>
-  <div class="st"><div class="sn" id="sA" style="color:var(--amber)">0</div><div class="sl">Applied</div></div>
-  <div class="st"><div class="sn" id="sI" style="color:var(--green)">0</div><div class="sl">Interview</div></div>
+  <div class="st"><div class="sn" id="sA" style="color:var(--amber)">0</div><div class="sl">Contacted</div></div>
+  <div class="st"><div class="sn" id="sI" style="color:var(--green)">0</div><div class="sl">In progress</div></div>
   <div class="st"><div class="sn" id="sH" style="color:var(--red)">0</div><div class="sl">🔥 Hot</div></div>
+  <div class="st"><div class="sn" id="sE" style="color:var(--purple)">0</div><div class="sl">🌍 Europe</div></div>
 </div>
+
 <div class="main">
 <div class="left">
+
   <div class="af" id="af">
     <div class="sl2">Add opportunity</div>
-    <div class="fr"><div><label>Role / mandate</label><input type="text" id="fTi" placeholder="e.g. Interim COO – Turnaround"></div><div><label>Company</label><input type="text" id="fCo" placeholder="e.g. BrewDog UK"></div></div>
-    <div class="fr"><div><label>Location</label><input type="text" id="fLo" placeholder="e.g. UK-wide"></div><div><label>Urgency</label><select id="fUr"><option value="hot">🔥 Hot – act now</option><option value="warm">Warm – this month</option><option value="cool">Cool – pipeline</option></select></div></div>
-    <div class="fr"><div><label>Mandate type</label><select id="fTy"><option value="turnaround">Turnaround / distressed</option><option value="scaleup">Scale-up transformation</option><option value="pe-value">PE value creation</option><option value="interim">Interim / fractional</option><option value="launch">International launch</option></select></div><div><label>Backer / owner</label><input type="text" id="fPE" placeholder="e.g. Tilray Brands"></div></div>
+    <div class="fr">
+      <div><label>Role / mandate</label><input type="text" id="fTi" placeholder="e.g. Interim COO – Turnaround"></div>
+      <div><label>Company</label><input type="text" id="fCo" placeholder="e.g. BrewDog UK"></div>
+    </div>
+    <div class="fr three">
+      <div><label>Country</label>
+        <select id="fCt">
+          <option value="UK">🇬🇧 UK</option>
+          <option value="Ireland">🇮🇪 Ireland</option>
+          <option value="Netherlands">🇳🇱 Netherlands</option>
+          <option value="Germany">🇩🇪 Germany</option>
+          <option value="France">🇫🇷 France</option>
+          <option value="Spain">🇪🇸 Spain</option>
+          <option value="Belgium">🇧🇪 Belgium</option>
+          <option value="Italy">🇮🇹 Italy</option>
+          <option value="Europe">🌍 Multi-country</option>
+        </select>
+      </div>
+      <div><label>Location</label><input type="text" id="fLo" placeholder="e.g. London"></div>
+      <div><label>Urgency</label>
+        <select id="fUr">
+          <option value="hot">🔥 Hot – act now</option>
+          <option value="warm">Warm – this month</option>
+          <option value="cool">Cool – pipeline</option>
+        </select>
+      </div>
+    </div>
+    <div class="fr">
+      <div><label>Mandate type</label>
+        <select id="fTy">
+          <option value="turnaround">Turnaround / distressed</option>
+          <option value="scaleup">Scale-up transformation</option>
+          <option value="pe-value">PE value creation</option>
+          <option value="interim">Interim / fractional</option>
+          <option value="launch">International launch</option>
+        </select>
+      </div>
+      <div><label>Backer / owner</label><input type="text" id="fPE" placeholder="e.g. Tilray Brands"></div>
+    </div>
     <div class="fr full"><div><label>Why Marcos fits / context</label><textarea id="fNo" placeholder="What's the situation? What's the brief?"></textarea></div></div>
-    <div style="display:flex;gap:7px;margin-top:8px"><button class="pr" onclick="addJob()"><i class="ti ti-check" aria-hidden="true"></i> Save</button><button onclick="toggleAdd()">Cancel</button></div>
+    <div style="display:flex;gap:7px;margin-top:8px">
+      <button class="pr" onclick="addJob()"><i class="ti ti-check" aria-hidden="true"></i> Save</button>
+      <button onclick="toggleAdd()">Cancel</button>
+    </div>
   </div>
+
   <div class="tb">
     <input type="text" id="sq" placeholder="Search..." oninput="render()">
-    <select id="fs" onchange="render()"><option value="">All statuses</option><option value="to-contact">To contact</option><option value="applied">Applied</option><option value="interview">Interview</option><option value="closed">Closed</option></select>
-    <select id="ft" onchange="render()"><option value="">All types</option><option value="turnaround">Turnaround</option><option value="scaleup">Scale-up</option><option value="pe-value">PE value creation</option><option value="interim">Interim</option><option value="launch">International launch</option></select>
+    <select id="fs" onchange="render()">
+      <option value="">All statuses</option>
+      <option value="to-contact">To contact</option>
+      <option value="applied">Contacted</option>
+      <option value="interview">In progress</option>
+      <option value="closed">Closed</option>
+    </select>
+    <select id="ft" onchange="render()">
+      <option value="">All types</option>
+      <option value="turnaround">Turnaround</option>
+      <option value="scaleup">Scale-up</option>
+      <option value="pe-value">PE value creation</option>
+      <option value="interim">Interim</option>
+      <option value="launch">Intl launch</option>
+    </select>
+    <select id="fg" onchange="render()">
+      <option value="">All regions</option>
+      <option value="UK">🇬🇧 UK only</option>
+      <option value="Europe">🌍 Europe only</option>
+    </select>
     <button onclick="exportCSV()"><i class="ti ti-download" aria-hidden="true"></i> Export</button>
   </div>
-  <div class="jl" id="jl"></div>
-</div>
-<div class="right">
-  <div class="ph"><h2 id="rpT">Select an opportunity</h2>
-    <button class="pr" id="fBtn" style="display:none" onclick="findContacts()"><i class="ti ti-user-search" aria-hidden="true"></i> Find contacts</button>
+
+  <div id="jl" class="jl">
+    <div class="loading-overlay">
+      <div class="dots"><span></span><span></span><span></span></div>
+      <p>Loading opportunities...</p>
+    </div>
   </div>
-  <div class="rc" id="rc"><div class="emp"><i class="ti ti-flame" aria-hidden="true"></i><p>Select an opportunity to find<br>contacts and draft outreach</p></div></div>
+</div>
+
+<div class="right">
+  <div class="ph">
+    <h2 id="rpT">Select an opportunity</h2>
+    <button class="pr" id="fBtn" style="display:none" onclick="findContacts()">
+      <i class="ti ti-user-search" aria-hidden="true"></i> Find contacts
+    </button>
+  </div>
+  <div class="rc" id="rc">
+    <div class="emp">
+      <i class="ti ti-flame" aria-hidden="true"></i>
+      <p>Select an opportunity to find<br>contacts and draft outreach</p>
+    </div>
+  </div>
   <div class="comp" id="comp" style="display:none">
     <h3><i class="ti ti-mail" aria-hidden="true" style="margin-right:4px"></i>Draft outreach</h3>
-    <textarea id="drft" placeholder="Click 'Draft email' to generate outreach..." readonly></textarea>
+    <textarea id="drft" placeholder="Click 'Draft email' to generate personalised outreach..." readonly></textarea>
     <div style="display:flex;gap:6px;margin-top:7px;align-items:center">
       <button class="pr" onclick="draftEmail()"><i class="ti ti-wand" aria-hidden="true"></i> Draft email</button>
       <button onclick="copyDraft()"><i class="ti ti-copy" aria-hidden="true"></i> Copy</button>
@@ -143,157 +235,99 @@ textarea:focus{outline:none;border-color:var(--blue)}
   </div>
 </div>
 </div>
+
 <script>
-const PROFILE=`Marcos Georgiou: 20+ years senior hospitality operations leadership. Specialisms — turnaround: stabilising distressed multi-site operations, restoring governance, cost discipline and performance visibility. Scale-up: delivered 200+ international site launches at Deliveroo Editions in 2.5 years, £14m budget, tight governance. International expansion: Jamie's Italian 23 country openings + 28 UK openings, operating model design. Regulated environments: compliance and audit readiness. He designs scalable operating models, embeds accountability and decision rights, and restores control at pace. Based UK, open to interim and permanent mandates.`;
+const PROFILE=`Marcos Georgiou: 20+ years senior hospitality turnaround and multi-site operations leader. Key credentials: 200+ international site launches at Deliveroo Editions in 2.5 years, £14m budget; Jamie's Italian 23 country openings + 28 UK openings; operating model design from scratch; expert in governance, compliance, financial controls, embedding brand standards at pace. Previous European base: Amsterdam (YourKitchen, co-founder). Open to UK and European mandates, permanent and interim.`;
 
-const JOBS=[
-  // ── LIVE TURNAROUND / DISTRESSED ─────────────────────────────────────────
-  {id:1,title:"Interim COO / Turnaround Director",company:"TGI Fridays UK (Sugarloaf / Interpath)",location:"UK-wide",urgency:"hot",type:"turnaround",pe:"Sugarloaf TGIF Management",status:"to-contact",
-  why:"Second administration Jan 2026. 49 UK sites, ~2,000 staff. Interpath brought in to explore strategic options. The brand has gone through Breal/Calveton (Oct 2024 rescue), Sugarloaf acquisition (Oct 2025), then second collapse. Whoever acquires or rescues this next needs an experienced ops turnaround leader immediately. Menu too complex, estate oversized, service model broken — classic Marcos territory. Approach Interpath directly or watch for a new acquirer announcement.",
-  contacts:[
-    {name:"Blair Nimmo",role:"CEO, Interpath Advisory",email:"blair.nimmo@interpathadvisory.com",emailGuessed:true,linkedin:"https://www.linkedin.com/in/blair-nimmo-74a35a6/"},
-    {name:"Phil Broad",role:"President, TGI Fridays International Franchising",email:null,emailGuessed:false,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Phil+Broad+TGI+Fridays"}
-  ]},
-
-  {id:2,title:"Operations Transformation Director",company:"Pizza Hut UK (Yum! Brands / Directional Capital)",location:"UK-wide",urgency:"hot",type:"turnaround",pe:"Yum! Brands + Directional Capital",status:"to-contact",
-  why:"68 restaurants and 11 delivery sites closed Oct 2025. Yum! Brands acquired in pre-pack admin. Now restructuring 64 remaining sites toward delivery-first, asset-light model. This is a fundamental operating model redesign — exactly what Marcos does. CEO Nicolas Burquier (Yum! International) is overseeing. The UK business needs a senior ops transformation leader who understands high-volume multi-site reset.",
-  contacts:[
-    {name:"Nicolas Burquier",role:"MD International, Yum! Brands",email:"nicolas.burquier@yum.com",emailGuessed:true,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Nicolas+Burquier+Yum+Brands"},
-    {name:"Rhys Sherwood",role:"Managing Director, FTI Consulting Restructuring",email:null,emailGuessed:false,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Rhys+Sherwood+FTI+Consulting"}
-  ]},
-
-  {id:3,title:"Interim Head of Operations",company:"BrewDog UK (Tilray Brands)",location:"UK",urgency:"warm",type:"turnaround",pe:"Tilray Brands (acquired March 2026)",status:"to-contact",
-  why:"Tilray acquired BrewDog brand + 11 bars for £33m in March 2026 after administration. 38 bars closed, 484 jobs lost. The surviving business needs to be professionalised rapidly under new US ownership. Tilray has cannabis/beverage DNA, not UK hospitality ops DNA — they will need an experienced UK F&B operator to run the bar estate. CEO James Taylor departed. New leadership team being assembled.",
-  contacts:[
-    {name:"Irwin Simon",role:"CEO, Tilray Brands",email:"irwin.simon@tilray.com",emailGuessed:true,linkedin:"https://www.linkedin.com/in/irwin-simon-0b9b4a12/"},
-    {name:"Clare Kennedy",role:"Partner, AlixPartners (BrewDog administrator)",email:"ckennedy@alixpartners.com",emailGuessed:true,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Clare+Kennedy+AlixPartners"}
-  ]},
-
-  {id:4,title:"Operations Director — Estate Restructure",company:"Greene King (CKAsset — 150 pub sale programme)",location:"UK",urgency:"warm",type:"turnaround",pe:"CKAsset (Hong Kong owner)",status:"to-contact",
-  why:"March 2026: Greene King selling 150 managed pubs and closing 20, shifting estate to franchise/tenanted model. MD Zoe Bowley departed during restructure. This is a large-scale operating model change — converting managed estate to franchise requires process redesign, governance frameworks, training and handover at scale. CEO Nick Mackenzie leading. The 'separate business unit' managing the sold sites could need standalone ops leadership.",
-  contacts:[
-    {name:"Nick Mackenzie",role:"CEO, Greene King",email:"nick.mackenzie@greeneking.co.uk",emailGuessed:true,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Nick+Mackenzie+Greene+King"}
-  ]},
-
-  {id:5,title:"COO / Transformation Director",company:"Azzurri Group (TowerBrook Capital Partners)",location:"UK",urgency:"warm",type:"pe-value",pe:"TowerBrook Capital Partners",status:"to-contact",
-  why:"Zizzi, ASK Italian, Coco di Mama, Boojum + Dave's Hot Chicken UK rollout. Swung to £2.7m operating loss FY2025 after flat £303m revenues — hit by £7m extra staff costs from NI hike. CEO Steve Holmes is under pressure to deliver growth from a complex multi-brand portfolio while launching Dave's Hot Chicken across 180 European sites. This needs a senior ops leader who can drive consistency and margin across the estate while managing a major new brand launch.",
-  contacts:[
-    {name:"Steve Holmes",role:"CEO, Azzurri Group",email:"steve.holmes@azzurrigroup.co.uk",emailGuessed:true,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Steve+Holmes+Azzurri+Group"},
-    {name:"Jonathan Bilzin",role:"Managing Director, TowerBrook Capital Partners",email:null,emailGuessed:false,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Jonathan+Bilzin+TowerBrook"}
-  ]},
-
-  {id:6,title:"Interim COO / Operating Partner",company:"Gusto Italian (Cherry Equity Partners)",location:"UK (North-focused)",urgency:"warm",type:"turnaround",pe:"Cherry Equity Partners",status:"to-contact",
-  why:"Acquired by Cherry Equity Partners via pre-pack administration 2025. Reduced from 13 to 7 restaurants. Small PE firm with a distressed casual dining asset needing professionalisation. Classic turnaround brief — stabilise, reset standards, rebuild margin, prepare for exit. Cherry Equity will need operational support alongside portfolio management.",
-  contacts:[
-    {name:"Cherry Equity Partners",role:"Managing Partner — search directly on LinkedIn",email:null,emailGuessed:false,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Cherry+Equity+Partners+Managing+Partner"}
-  ]},
-
-  {id:7,title:"Head of Operations / COO",company:"Azzurri Group — Dave's Hot Chicken (180 European sites)",location:"UK / Europe",urgency:"warm",type:"launch",pe:"TowerBrook Capital Partners",status:"to-contact",
-  why:"Azzurri signed deal to open 180 Dave's Hot Chicken sites across 10 European countries. This is a major international expansion mandate. First UK site opened Dec 2024, now expanding to Birmingham and Manchester. JV model with local operators in each market. His Deliveroo Editions 200+ international launches is a near-identical brief. The operating model for a 180-site European rollout does not exist yet — he could build it.",
-  contacts:[
-    {name:"Steve Holmes",role:"CEO, Azzurri Group",email:"steve.holmes@azzurrigroup.co.uk",emailGuessed:true,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Steve+Holmes+Azzurri+Group"},
-    {name:"Dave's Hot Chicken UK team",role:"Brand lead — search LinkedIn",email:null,emailGuessed:false,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Dave%27s+Hot+Chicken+UK+operations"}
-  ]},
-
-  {id:8,title:"Global Head of Operations",company:"Dishoom (L Catterton / US launch)",location:"London / New York",urgency:"warm",type:"launch",pe:"L Catterton (LVMH-backed)",status:"to-contact",
-  why:"First PE money taken (L Catterton, Aug 2025) to fund US expansion. NYC launch 2026. 12 UK sites, never operated outside UK. They need to build international operations infrastructure without compromising the brand that makes them £300m. CEO Brian Trollip leads. His Jamie's Italian 23-country experience building operating models that travel — without destroying what makes a brand special — is directly relevant.",
-  contacts:[
-    {name:"Brian Trollip",role:"CEO, Dishoom",email:"brian@dishoom.com",emailGuessed:true,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Brian+Trollip+Dishoom"},
-    {name:"Shamil Thakrar",role:"Co-Founder, Dishoom",email:null,emailGuessed:false,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Shamil+Thakrar+Dishoom"}
-  ]},
-
-  {id:9,title:"COO / Operations Transformation",company:"Arcturus Group (TriSpan — Pho, Rosa's Thai, Mowgli)",location:"London / UK",urgency:"warm",type:"scaleup",pe:"TriSpan Rising Stars",status:"to-contact",
-  why:"TriSpan combined Pho (46 sites), Rosa's Thai (45 sites, £10.75m fresh funding May 2026), Mowgli (26 sites) into ~120-site group in 2025. New group CEO Jason Cotta + CFO in place but no group-level COO. Three separate operating models, three separate cultures — someone needs to create the connective tissue: shared governance, financial controls, cross-brand ops standards, without destroying brand identity. This is the Deliveroo Editions operating model challenge, but for branded restaurants.",
-  contacts:[
-    {name:"Jason Cotta",role:"CEO, Arcturus Group",email:"jason.cotta@arcturusgroup.co.uk",emailGuessed:true,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Jason+Cotta+Arcturus"},
-    {name:"Fady Abouchalache",role:"Founding Partner, TriSpan",email:null,emailGuessed:false,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Fady+Abouchalache+TriSpan"}
-  ]},
-
-  {id:10,title:"VP / Head of Transformation",company:"The Restaurant Group (wagamama / Barburrito)",location:"UK",urgency:"cool",type:"scaleup",pe:"Private (TRG plc)",status:"to-contact",
-  why:"Just acquired Oakman Inns (10 freehold pubs, May 2025). Complex portfolio: wagamama 500+ sites globally, Barburrito, pub estate. Integration of new acquisitions while managing multi-brand ops complexity creates a genuine transformation need. Senior ops leader who has integrated brands post-acquisition and managed operating model change across diverse formats.",
-  contacts:[
-    {name:"Andy Hornby",role:"CEO, The Restaurant Group",email:"andy.hornby@trgplc.com",emailGuessed:true,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Andy+Hornby+Restaurant+Group"}
-  ]},
-
-  {id:11,title:"Operating Partner — F&B Portfolio",company:"TowerBrook Capital Partners",location:"London",urgency:"cool",type:"pe-value",pe:"Self (PE firm)",status:"to-contact",
-  why:"PE firm that owns Azzurri Group (Zizzi, ASK, Coco di Mama, Boojum, Dave's Hot Chicken). Active in UK casual dining. Now navigating a loss-making portfolio with a major new brand launch. They need hands-on operational expertise alongside the management team. Marcos as operating partner or senior advisor would give TowerBrook a strong operational resource across the portfolio.",
-  contacts:[
-    {name:"Jonathan Bilzin",role:"Managing Director, TowerBrook Capital Partners",email:null,emailGuessed:false,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Jonathan+Bilzin+TowerBrook+Capital"}
-  ]},
-
-  {id:12,title:"Operating Partner — Hospitality",company:"Breal Capital / Calveton",location:"London",urgency:"cool",type:"pe-value",pe:"Self (PE firm)",status:"to-contact",
-  why:"The PE firms that rescued TGI Fridays UK (Oct 2024, exited Oct 2025) and own Evolv Collection (formerly D&D London). Simon Wilkinson is their operating partner for hospitality. They clearly value operational expertise embedded in portfolio companies. Now without TGI Fridays, they may be looking at the next distressed acquisition. Marcos's turnaround credentials are exactly what Breal/Calveton look for.",
-  contacts:[
-    {name:"Simon Wilkinson",role:"Board Director & Operating Partner, Breal/Calveton",email:null,emailGuessed:false,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Simon+Wilkinson+Breal+Calveton+hospitality"}
-  ]},
-
-  {id:13,title:"Operating Partner — Restaurants",company:"Cherry Equity Partners",location:"London",urgency:"cool",type:"pe-value",pe:"Self (PE firm)",status:"to-contact",
-  why:"Acquired Gusto Italian (7 sites) via pre-pack admin 2025. Specialist in distressed acquisitions in consumer/hospitality. Small team — will need operational expertise to support the turnaround and any future acquisitions. This is a direct pitch: Marcos is the turnaround operator they cannot source internally.",
-  contacts:[
-    {name:"Cherry Equity Partners",role:"Managing Partner — search LinkedIn",email:null,emailGuessed:false,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Cherry+Equity+Partners+hospitality"}
-  ]},
-
-  {id:14,title:"Interim Operations Director",company:"Evolv Collection (formerly D&D London)",location:"London / UK",urgency:"warm",type:"interim",pe:"Breal Capital / Calveton",status:"to-contact",
-  why:"D&D London rebranded to Evolv Collection under Breal/Calveton ownership. Premium London restaurants (Quaglino's, Skylon, Bluebird etc). Post-rebrand, the business needs operational professionalisation and margin recovery under new ownership. Simon Wilkinson is operating partner — but an interim ops director would strengthen delivery.",
-  contacts:[
-    {name:"Simon Wilkinson",role:"Operating Partner, Breal/Calveton (Evolv Collection)",email:null,emailGuessed:false,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Simon+Wilkinson+Breal+Calveton+hospitality"}
-  ]},
-
-  {id:15,title:"Interim COO / Fractional Operations",company:"Next Distressed Casual Dining Acquisition",location:"UK",urgency:"cool",type:"interim",pe:"Various",status:"to-contact",
-  why:"The pattern in UK casual dining 2025-2026 is clear: Franco Manca (16 closures), The Real Greek (9 closures, administration), Busaba Eathai (notice of intent). The next distressed acquisition will need an interim operator fast. Marcos should be positioned as the go-to interim COO for any investor acquiring a distressed multi-site casual dining business — proactive outreach to the administrators is the route.",
-  contacts:[
-    {name:"Clare Kennedy",role:"Partner, AlixPartners",email:"ckennedy@alixpartners.com",emailGuessed:true,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Clare+Kennedy+AlixPartners"},
-    {name:"Blair Nimmo",role:"CEO, Interpath Advisory",email:"blair.nimmo@interpathadvisory.com",emailGuessed:true,linkedin:"https://www.linkedin.com/in/blair-nimmo-74a35a6/"}
-  ]},
-
-  {id:16,title:"Head of International Operations",company:"Flat Iron (McWin / TriSpan — international expansion)",location:"London / International",urgency:"warm",type:"launch",pe:"McWin Capital + TriSpan",status:"to-contact",
-  why:"McWin/TriSpan acquired Flat Iron Sept 2025 with explicit international mandate. 'Multi-national British champion' is the stated ambition. CEO Tom Byng + COO/CFO Simon Boston in place for UK. International needs its own operating model — the Deliveroo Editions rapid-launch playbook is transferable. 20 UK sites is the proof of concept; now they need someone to build the international blueprint.",
-  contacts:[
-    {name:"Tom Byng",role:"CEO, Flat Iron",email:"tom@flatironsteak.co.uk",emailGuessed:true,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Tom+Byng+Flat+Iron"},
-    {name:"Harry Goss",role:"Partner & Head of Foodservice, McWin Capital",email:null,emailGuessed:false,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Harry+Goss+McWin+Capital"}
-  ]},
-
-  {id:17,title:"International Operations Director",company:"Nando's (international relaunch / new markets)",location:"UK / Global",urgency:"cool",type:"launch",pe:"Founder-owned (Liberogroup)",status:"to-contact",
-  why:"500+ UK sites, global presence. Nando's periodically opens new international markets and requires senior operations leadership for market entry. His Jamie's Italian 23-country experience — building operating models that work across very different regulatory, cultural and supply chain environments — is a direct match.",
-  contacts:[
-    {name:"Phil Knight",role:"CEO, Nando's UK & Ireland",email:"phil.knight@nandos.co.uk",emailGuessed:true,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Phil+Knight+Nandos+CEO"}
-  ]},
-
-  {id:18,title:"Operator Contact — Next Distressed F&B Deal",company:"AlixPartners",location:"London",urgency:"hot",type:"interim",pe:"Advisory firm",status:"to-contact",
-  why:"AlixPartners administered BrewDog (March 2026). They are actively seeking hospitality operators to support staff placement and future mandates. Clare Kennedy (Partner) specifically called on leisure operators to help. Being known to AlixPartners as a turnaround operator is a pipeline move — they are always in the next distressed hospitality deal.",
-  contacts:[
-    {name:"Clare Kennedy",role:"Partner, AlixPartners",email:"ckennedy@alixpartners.com",emailGuessed:true,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Clare+Kennedy+AlixPartners+hospitality"},
-    {name:"Lisa Ricciardi",role:"Managing Director, AlixPartners Restructuring",email:null,emailGuessed:false,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Lisa+Ricciardi+AlixPartners"}
-  ]},
-
-  {id:19,title:"Operator Contact — Next Distressed F&B Deal",company:"Interpath Advisory",location:"London",urgency:"hot",type:"interim",pe:"Advisory firm",status:"to-contact",
-  why:"Interpath was brought in by TGI Fridays UK (Dec 2025) to explore strategic options. They work on the most complex UK hospitality restructures. Being registered as an available turnaround operator with Interpath puts Marcos in front of the next big casual dining or pub distressed acquisition deal.",
-  contacts:[
-    {name:"Blair Nimmo",role:"CEO, Interpath Advisory",email:"blair.nimmo@interpathadvisory.com",emailGuessed:true,linkedin:"https://www.linkedin.com/in/blair-nimmo-74a35a6/"},
-    {name:"David Baxendale",role:"Partner, Interpath Advisory",email:"david.baxendale@interpathadvisory.com",emailGuessed:true,linkedin:"https://www.linkedin.com/search/results/people/?keywords=David+Baxendale+Interpath"}
-  ]},
-
-  {id:20,title:"Operator Contact — Next Distressed F&B Deal",company:"FTI Consulting",location:"London",urgency:"warm",type:"interim",pe:"Advisory firm",status:"to-contact",
-  why:"FTI Consulting administered Pizza Hut UK (Oct 2025). They have significant hospitality restructuring experience and maintain networks of operators for future mandates. Registering as a turnaround operations resource with FTI's restructuring team is a forward-looking move.",
-  contacts:[
-    {name:"Rhys Sherwood",role:"Managing Director, FTI Consulting Restructuring",email:"rhys.sherwood@fticonsulting.com",emailGuessed:true,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Rhys+Sherwood+FTI+Consulting"}
-  ]}
-];
-
-let jobs=JSON.parse(localStorage.getItem('mgtr3')||'null')||JOBS;
-let sel=null;
-
-function save(){localStorage.setItem('mgtr3',JSON.stringify(jobs))}
-
-const SLBL={'to-contact':'To contact',applied:'Applied',interview:'Interview',closed:'Closed'};
+const SLBL={'to-contact':'To contact',applied:'Contacted',interview:'In progress',closed:'Closed'};
 const SCL={'to-contact':'gy',applied:'am',interview:'gr',closed:'re'};
-const TLBL={turnaround:'Turnaround',scaleup:'Scale-up',launch:'Intl launch','pe-value':'PE value creation',interim:'Interim / fractional'};
+const TLBL={turnaround:'Turnaround',scaleup:'Scale-up',launch:'Intl launch','pe-value':'PE value creation',interim:'Interim'};
 const TCL={turnaround:'cr',scaleup:'bl',launch:'te','pe-value':'am',interim:'gy'};
-const URGCL={hot:'urgency-hot',warm:'urgency-warm',cool:'urgency-cool'};
 const URGBL={hot:'re',warm:'am',cool:'bl'};
 const URGL={hot:'🔥 Act now',warm:'This month',cool:'Pipeline'};
+const URGCL={hot:'ub-hot',warm:'ub-warm',cool:'ub-cool'};
+const FLAG={UK:'🇬🇧',Ireland:'🇮🇪',Netherlands:'🇳🇱',Germany:'🇩🇪',France:'🇫🇷',Spain:'🇪🇸',Belgium:'🇧🇪',Italy:'🇮🇹',Europe:'🌍'};
 
-function ini(n){return n.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2)}
+const SEED=[
+  {id:1,title:"Interim COO / Turnaround Director",company:"TGI Fridays UK",location:"UK-wide",country:"UK",urgency:"hot",type:"turnaround",pe:"Sugarloaf / Interpath",status:"to-contact",notes:"",why:"Second administration Jan 2026. 49 UK sites, ~2,000 staff. Interpath exploring strategic options. Classic estate-too-large, menu-too-complex, service-model-broken turnaround brief.",contacts:[{name:"Blair Nimmo",role:"CEO, Interpath Advisory",email:"blair.nimmo@interpathadvisory.com",emailGuessed:true,linkedin:"https://www.linkedin.com/in/blair-nimmo-74a35a6/"},{name:"Phil Broad",role:"President, TGI Fridays International Franchising",email:null,emailGuessed:false,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Phil+Broad+TGI+Fridays"}],isNew:false},
+  {id:2,title:"Operations Transformation Director",company:"Pizza Hut UK",location:"UK-wide",country:"UK",urgency:"hot",type:"turnaround",pe:"Yum! Brands",status:"to-contact",notes:"",why:"68 restaurants closed Oct 2025 in admin. Yum! Brands acquired in pre-pack. 64 sites now being restructured toward delivery-first, asset-light operating model. Fundamental redesign — exactly what Marcos does.",contacts:[{name:"Nicolas Burquier",role:"MD International, Yum! Brands",email:"nicolas.burquier@yum.com",emailGuessed:true,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Nicolas+Burquier+Yum+Brands"}],isNew:false},
+  {id:3,title:"Interim Head of Operations",company:"BrewDog UK (Tilray Brands)",location:"UK",country:"UK",urgency:"warm",type:"turnaround",pe:"Tilray Brands",status:"to-contact",notes:"",why:"Tilray acquired BrewDog brand + 11 bars for £33m, March 2026. 38 bars closed, 484 jobs lost. US ownership has no UK hospitality ops DNA. Surviving bar estate needs professionalising fast.",contacts:[{name:"Irwin Simon",role:"CEO, Tilray Brands",email:"irwin.simon@tilray.com",emailGuessed:true,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Irwin+Simon+Tilray"},{name:"Clare Kennedy",role:"Partner, AlixPartners",email:"ckennedy@alixpartners.com",emailGuessed:true,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Clare+Kennedy+AlixPartners"}],isNew:false},
+  {id:4,title:"Operations Director — Estate Restructure",company:"Greene King",location:"UK",country:"UK",urgency:"warm",type:"turnaround",pe:"CKAsset (HK)",status:"to-contact",notes:"",why:"Selling 150 managed pubs and closing 20, March 2026. Converting estate to franchise/tenanted model. MD Zoe Bowley departed during restructure. Large-scale operating model conversion — governance, training, handover at scale.",contacts:[{name:"Nick Mackenzie",role:"CEO, Greene King",email:"nick.mackenzie@greeneking.co.uk",emailGuessed:true,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Nick+Mackenzie+Greene+King"}],isNew:false},
+  {id:5,title:"COO / Transformation Director",company:"Azzurri Group",location:"UK",country:"UK",urgency:"warm",type:"pe-value",pe:"TowerBrook Capital Partners",status:"to-contact",notes:"",why:"£2.7m operating loss FY2025, flat £303m revenues, hit by £7m NI hike. Also rolling out Dave's Hot Chicken across 180 European sites. Multi-brand complexity + major new launch = transformation need.",contacts:[{name:"Steve Holmes",role:"CEO, Azzurri Group",email:"steve.holmes@azzurrigroup.co.uk",emailGuessed:true,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Steve+Holmes+Azzurri+Group"}],isNew:false},
+  {id:6,title:"UK Operations Director",company:"Areas (TRGC acquisition)",location:"UK airports",country:"UK",urgency:"hot",type:"launch",pe:"Areas (Barcelona)",status:"to-contact",notes:"",why:"Spanish group Areas acquired TRG Concessions July 2026 — 38 F&B locations across 10 UK airports, 2,200 staff, €240m revenue. Their first UK operation. They have zero UK market knowledge and need a senior UK ops leader to run the business from day one.",contacts:[{name:"Óscar Vela",role:"Global CEO, Areas",email:"oscar.vela@areas.com",emailGuessed:true,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Oscar+Vela+Areas+CEO"}],isNew:false},
+  {id:7,title:"Global Head of Operations",company:"Dishoom",location:"London / New York",country:"UK",urgency:"warm",type:"launch",pe:"L Catterton",status:"to-contact",notes:"",why:"First PE money (L Catterton) taken Aug 2025 for US expansion. NYC launch 2026. Never operated outside UK. Need international operating model built without breaking what makes the brand. His Jamie's Italian 23-country experience is a near-perfect match.",contacts:[{name:"Brian Trollip",role:"CEO, Dishoom",email:"brian@dishoom.com",emailGuessed:true,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Brian+Trollip+Dishoom"},{name:"Shamil Thakrar",role:"Co-Founder, Dishoom",email:null,emailGuessed:false,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Shamil+Thakrar+Dishoom"}],isNew:false},
+  {id:8,title:"COO / Group Operations",company:"Arcturus Group",location:"London / UK",country:"UK",urgency:"warm",type:"scaleup",pe:"TriSpan Rising Stars",status:"to-contact",notes:"",why:"TriSpan combined Pho (46 sites), Rosa's Thai (45 sites, £10.75m fresh funding May 2026), Mowgli (26 sites) into ~120-site group 2025. New group CEO in post, no group COO yet. Three operating models, three cultures — needs connective tissue.",contacts:[{name:"Jason Cotta",role:"CEO, Arcturus Group",email:"jason.cotta@arcturusgroup.co.uk",emailGuessed:true,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Jason+Cotta+Arcturus"},{name:"Fady Abouchalache",role:"Founding Partner, TriSpan",email:null,emailGuessed:false,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Fady+Abouchalache+TriSpan"}],isNew:false},
+  {id:9,title:"Head of International Operations",company:"Flat Iron",location:"London / International",country:"UK",urgency:"warm",type:"launch",pe:"McWin Capital + TriSpan",status:"to-contact",notes:"",why:"McWin/TriSpan acquired Sept 2025 with explicit international mandate. 'Multi-national British champion' stated ambition. 20 UK sites, no international ops model yet. His Deliveroo Editions rapid-launch playbook is transferable.",contacts:[{name:"Tom Byng",role:"CEO, Flat Iron",email:"tom@flatironsteak.co.uk",emailGuessed:true,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Tom+Byng+Flat+Iron"},{name:"Harry Goss",role:"Partner, McWin Capital",email:null,emailGuessed:false,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Harry+Goss+McWin+Capital"}],isNew:false},
+  {id:10,title:"Operating Partner — F&B",company:"TowerBrook Capital Partners",location:"London",country:"UK",urgency:"cool",type:"pe-value",pe:"Self",status:"to-contact",notes:"",why:"Owns Azzurri Group — loss-making, complex multi-brand portfolio, major European brand launch underway. Marcos as operating partner gives TowerBrook hands-on ops expertise across the portfolio.",contacts:[{name:"Jonathan Bilzin",role:"Managing Director, TowerBrook",email:null,emailGuessed:false,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Jonathan+Bilzin+TowerBrook+Capital"}],isNew:false},
+  {id:11,title:"Operating Partner — Hospitality",company:"Breal Capital / Calveton",location:"London",country:"UK",urgency:"cool",type:"pe-value",pe:"Self",status:"to-contact",notes:"",why:"Owns Evolv Collection (formerly D&D London). Exited TGI Fridays Oct 2025. Active acquirers of distressed hospitality. Simon Wilkinson is their current operating partner — but they take on more when a new deal lands.",contacts:[{name:"Simon Wilkinson",role:"Operating Partner, Breal/Calveton",email:null,emailGuessed:false,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Simon+Wilkinson+Breal+Calveton"}],isNew:false},
+  {id:12,title:"Operator Contact — Next Deal",company:"AlixPartners",location:"London",country:"UK",urgency:"hot",type:"interim",pe:"Advisory",status:"to-contact",notes:"",why:"Administered BrewDog March 2026. Clare Kennedy specifically called on leisure operators to offer employment to displaced staff. Being known to AlixPartners as a turnaround operator puts Marcos in the room for the next distressed F&B acquisition.",contacts:[{name:"Clare Kennedy",role:"Partner, AlixPartners",email:"ckennedy@alixpartners.com",emailGuessed:true,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Clare+Kennedy+AlixPartners"}],isNew:false},
+  {id:13,title:"Operator Contact — Next Deal",company:"Interpath Advisory",location:"London",country:"UK",urgency:"hot",type:"interim",pe:"Advisory",status:"to-contact",notes:"",why:"Advised TGI Fridays UK Dec 2025. Handle the most complex UK hospitality restructures. Being registered as an available turnaround operator with Interpath is a pipeline move for the next major deal.",contacts:[{name:"Blair Nimmo",role:"CEO, Interpath Advisory",email:"blair.nimmo@interpathadvisory.com",emailGuessed:true,linkedin:"https://www.linkedin.com/in/blair-nimmo-74a35a6/"},{name:"David Baxendale",role:"Partner, Interpath Advisory",email:"david.baxendale@interpathadvisory.com",emailGuessed:true,linkedin:"https://www.linkedin.com/search/results/people/?keywords=David+Baxendale+Interpath"}],isNew:false},
+  // ── EUROPEAN TARGETS ────────────────────────────────────────────────────
+  {id:14,title:"Head of Operations — Continental Europe Turnaround",company:"SSP Group (Continental Europe)",location:"London / Europe",country:"Europe",urgency:"hot",type:"turnaround",pe:"Listed (LON: SSPG)",status:"to-contact",notes:"",why:"SSP Group (Upper Crust, Millie's Cookies) announced Continental Europe turnaround plan May 2025 after posting £12m operating loss in the region. Exiting underperforming contracts, reducing overheads, streamlining. A senior ops transformation leader for the Continental European business is a logical need.",contacts:[{name:"Patrick Coveney",role:"CEO, SSP Group",email:"patrick.coveney@sspgroup.com",emailGuessed:true,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Patrick+Coveney+SSP+Group"}],isNew:false},
+  {id:15,title:"COO / Operations Director",company:"Restaurant Company Europe (Waterland PE)",location:"Amsterdam, Netherlands",country:"Netherlands",urgency:"warm",type:"pe-value",pe:"Waterland Private Equity",status:"to-contact",notes:"",why:"Waterland PE-backed multi-brand hospitality group operating across Netherlands and broader Europe (~3,000 employees). PE-backed growth platform needing operational rigour to support portfolio expansion. His YourKitchen Amsterdam base and Deliveroo Editions European launch experience is directly relevant.",contacts:[{name:"Waterland PE team",role:"Managing Partner",email:null,emailGuessed:false,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Waterland+Private+Equity+Managing+Partner+hospitality"}],isNew:false},
+  {id:16,title:"VP Operations Europe",company:"Big Mamma Group",location:"Paris / London / Europe",country:"France",urgency:"warm",type:"launch",pe:"L Catterton Europe",status:"to-contact",notes:"",why:"Italian restaurant group backed by L Catterton Europe. Expanding rapidly across London and Europe (Paris, Milan, Madrid, Amsterdam). High-volume, theatrical restaurants needing robust international ops infrastructure. His Jamie's Italian 23-country experience maps directly.",contacts:[{name:"Victor Lugger",role:"Co-Founder & CEO, Big Mamma Group",email:"victor@bigmammagroup.com",emailGuessed:true,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Victor+Lugger+Big+Mamma"}],isNew:false},
+  {id:17,title:"COO / Transformation Director",company:"Vapiano SE (restructured entity)",location:"Germany / Europe",country:"Germany",urgency:"warm",type:"turnaround",pe:"Post-insolvency / new management",status:"to-contact",notes:"",why:"Vapiano collapsed into insolvency and has been rebuilt under new ownership across European markets. The surviving business is being repositioned as a leaner fast-casual chain. His operating model redesign experience post-administration is a direct fit.",contacts:[{name:"Cornelius Everke",role:"CEO, Vapiano",email:"c.everke@vapiano.de",emailGuessed:true,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Cornelius+Everke+Vapiano"}],isNew:false},
+  {id:18,title:"Head of European Operations",company:"Azzurri Group — Dave's Hot Chicken (180 EU sites)",location:"UK / Europe",country:"Europe",urgency:"warm",type:"launch",pe:"TowerBrook Capital Partners",status:"to-contact",notes:"",why:"Azzurri signed deal to open 180 Dave's Hot Chicken sites across 10 European countries via JV model. No European operating model exists yet for this rollout. His Deliveroo Editions 200+ international site launch experience is the closest comparable anywhere in the market.",contacts:[{name:"Steve Holmes",role:"CEO, Azzurri Group",email:"steve.holmes@azzurrigroup.co.uk",emailGuessed:true,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Steve+Holmes+Azzurri+Group"}],isNew:false},
+  {id:19,title:"Operations Director — Ireland",company:"Arcturus Group (Pho / Rosa's Thai expansion Ireland)",location:"Dublin, Ireland",country:"Ireland",urgency:"warm",type:"scaleup",pe:"TriSpan Rising Stars",status:"to-contact",notes:"",why:"Arcturus Group (Pho, Rosa's Thai, Mowgli) has Ireland presence via Boojum and is likely to expand further brands into Irish market. His Celtic Anglian Water and Armorum client work gives him strong existing Irish market credibility.",contacts:[{name:"Jason Cotta",role:"CEO, Arcturus Group",email:"jason.cotta@arcturusgroup.co.uk",emailGuessed:true,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Jason+Cotta+Arcturus"}],isNew:false},
+  {id:20,title:"Interim COO / Operating Partner",company:"Gusto Italian (Cherry Equity Partners)",location:"UK North / Europe",country:"UK",urgency:"warm",type:"turnaround",pe:"Cherry Equity Partners",status:"to-contact",notes:"",why:"Acquired via pre-pack admin 2025, reduced from 13 to 7 restaurants. Small PE firm with distressed casual dining asset needing professionalisation. Classic stabilise-reset-rebuild mandate.",contacts:[{name:"Cherry Equity Partners",role:"Managing Partner",email:null,emailGuessed:false,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Cherry+Equity+Partners+Managing+Partner+hospitality"}],isNew:false}
+];
+
+let jobs=[];
+let sel=null;
+
+function isEurope(j){return j.country&&j.country!=='UK'&&j.country!=='Ireland'?true:j.country==='Europe'||j.country==='Netherlands'||j.country==='Germany'||j.country==='France'||j.country==='Spain'||j.country==='Belgium'||j.country==='Italy'}
+
+// Load from opportunities.json (GitHub Actions output), fall back to SEED
+async function loadJobs(){
+  // Always start with localStorage (preserves user status changes & notes)
+  const stored=JSON.parse(localStorage.getItem('mgtr4')||'null');
+  const storedMap=new Map((stored||[]).map(j=>[String(j.id),j]));
+
+  try{
+    const res=await fetch('./opportunities.json?v='+Date.now());
+    if(res.ok){
+      const live=await res.json();
+      // Merge: live data is canonical for content, but preserve user's status+notes
+      jobs=live.map(j=>{
+        const existing=storedMap.get(String(j.id));
+        return existing
+          ? {...j, status:existing.status, notes:existing.notes||'', isNew:existing.isNew===false?false:j.isNew}
+          : {...j, status:j.status||'to-contact', notes:''};
+      });
+      // Show last updated
+      try{
+        const tsRes=await fetch('./last_updated.txt?v='+Date.now());
+        if(tsRes.ok){
+          const ts=await tsRes.text();
+          const d=new Date(ts.trim());
+          document.getElementById('lastUp').textContent='Updated '+d.toLocaleDateString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+        }
+      }catch(e){}
+    } else {
+      throw new Error('No live data');
+    }
+  }catch(e){
+    // Fall back to localStorage or SEED
+    jobs=stored||(SEED.map(j=>({...j,notes:''})));
+    document.getElementById('lastUp').textContent='Offline — showing cached data';
+  }
+
+  save();
+  showNewBadge();
+  render();
+}
+
+function showNewBadge(){
+  const n=jobs.filter(j=>j.isNew).length;
+  const el=document.getElementById('newBadge');
+  if(n>0){el.textContent=n+' new';el.style.display='inline-block'}
+  else{el.style.display='none'}
+}
+
+function save(){localStorage.setItem('mgtr4',JSON.stringify(jobs))}
+
+function ini(n){return(n||'?').split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2)}
+function countryFlag(c){return FLAG[c]||'🌍'}
 
 function updateStats(){
   document.getElementById('sT').textContent=jobs.length;
@@ -301,35 +335,43 @@ function updateStats(){
   document.getElementById('sA').textContent=jobs.filter(j=>j.status==='applied').length;
   document.getElementById('sI').textContent=jobs.filter(j=>j.status==='interview').length;
   document.getElementById('sH').textContent=jobs.filter(j=>j.urgency==='hot').length;
+  document.getElementById('sE').textContent=jobs.filter(j=>isEurope(j)).length;
 }
 
 function render(){
   const q=document.getElementById('sq').value.toLowerCase();
   const fs=document.getElementById('fs').value;
   const ft=document.getElementById('ft').value;
+  const fg=document.getElementById('fg').value;
   const f=jobs.filter(j=>{
-    const m=!q||(j.title+j.company+j.why+j.pe).toLowerCase().includes(q);
-    return m&&(!fs||j.status===fs)&&(!ft||j.type===ft);
+    const m=!q||(j.title+j.company+j.why+(j.notes||'')+(j.pe||'')).toLowerCase().includes(q);
+    const s=!fs||j.status===fs;
+    const t=!ft||j.type===ft;
+    const g=!fg||(fg==='UK'?(!isEurope(j)):(fg==='Europe'?isEurope(j):true));
+    return m&&s&&t&&g;
   });
   const l=document.getElementById('jl');
-  if(!f.length){l.innerHTML='<div class="emp" style="height:80px"><i class="ti ti-search"></i><p>No matches</p></div>';updateStats();return}
+  if(!f.length){l.innerHTML='<div class="emp" style="height:80px"><i class="ti ti-search" aria-hidden="true"></i><p>No matches</p></div>';updateStats();return}
   l.innerHTML=f.map(j=>`
-    <div class="card ${sel===j.id?'sel':''}" onclick="selectJob(${j.id})">
+    <div class="card ${sel===j.id?'sel':''} ${j.isNew?'isnew':''}" onclick="selectJob(${j.id})">
+      ${j.isNew?'<div class="new-dot"></div>':''}
       <div class="ct">
         <div class="cn">${jobs.indexOf(j)+1}</div>
         <div style="flex:1;min-width:0">
           <div class="ti">${j.title}</div>
-          <div class="co">${j.company}${j.pe&&j.pe!==j.company?` <span style="font-size:10px;color:var(--txf)">· ${j.pe}</span>`:''}</div>
+          <div class="co">${countryFlag(j.country)} ${j.company}${j.pe&&j.pe!==j.company&&j.pe!=='Self'&&j.pe!=='Advisory'?` <span style="font-size:10px;color:var(--txf)">· ${j.pe}</span>`:''}</div>
           <div class="cm">
             <span class="bg ${URGBL[j.urgency]}">${URGL[j.urgency]}</span>
             <span class="bg ${TCL[j.type]}">${TLBL[j.type]}</span>
             <span class="bg ${SCL[j.status]}">${SLBL[j.status]}</span>
+            ${j.country&&j.country!=='UK'?`<span class="bg pu">${countryFlag(j.country)} ${j.country}</span>`:''}
             ${j.contacts&&j.contacts.length?`<span class="bg bl"><i class="ti ti-users" style="font-size:9px;vertical-align:-1px" aria-hidden="true"></i> ${j.contacts.length}</span>`:''}
+            ${j.notes?`<span class="bg gy"><i class="ti ti-notes" style="font-size:9px;vertical-align:-1px" aria-hidden="true"></i> Note</span>`:''}
           </div>
         </div>
       </div>
-      <div class="urgency-bar ${URGCL[j.urgency]}"></div>
-      <div class="cf" style="margin-top:8px">
+      <div class="ub ${URGCL[j.urgency]}"></div>
+      <div class="cf">
         <select onclick="event.stopPropagation()" onchange="chgSt(${j.id},this.value)" style="font-size:10px;padding:2px 6px;border-radius:20px;border:.5px solid var(--br);background:var(--s2);color:var(--txm)">
           ${['to-contact','applied','interview','closed'].map(s=>`<option value="${s}"${j.status===s?' selected':''}>${SLBL[s]}</option>`).join('')}
         </select>
@@ -340,154 +382,225 @@ function render(){
 }
 
 function selectJob(id){
-  sel=id;const j=jobs.find(x=>x.id===id);if(!j)return;
+  sel=id;
+  const j=jobs.find(x=>x.id===id);if(!j)return;
+  // Mark as seen
+  if(j.isNew){j.isNew=false;save();showNewBadge();render()}
   document.getElementById('rpT').textContent=j.company;
   document.getElementById('fBtn').style.display='flex';
   document.getElementById('comp').style.display='block';
   const rc=document.getElementById('rc');
-  let h=`<div style="margin-bottom:.85rem">
-    <div style="font-size:15px;font-weight:500;margin-bottom:3px">${j.title}</div>
-    <div style="font-size:12px;color:var(--txm);margin-bottom:6px">${j.company}${j.pe&&j.pe!==j.company?' · '+j.pe:''}</div>
-    <div class="cm" style="margin-bottom:10px">
-      <span class="bg ${URGBL[j.urgency]}">${URGL[j.urgency]}</span>
-      <span class="bg ${TCL[j.type]}">${TLBL[j.type]}</span>
-      ${j.location?`<span class="bg gy">${j.location}</span>`:''}
+  let h=`
+    <div style="margin-bottom:.85rem">
+      <div style="font-size:15px;font-weight:500;margin-bottom:3px">${j.title}</div>
+      <div style="font-size:12px;color:var(--txm);margin-bottom:6px">${countryFlag(j.country)} ${j.company}${j.pe&&j.pe!=='Self'&&j.pe!=='Advisory'?' · '+j.pe:''}</div>
+      <div class="cm" style="margin-bottom:10px">
+        <span class="bg ${URGBL[j.urgency]}">${URGL[j.urgency]}</span>
+        <span class="bg ${TCL[j.type]}">${TLBL[j.type]}</span>
+        ${j.location?`<span class="bg gy">${j.location}</span>`:''}
+        ${j.country&&j.country!=='UK'?`<span class="bg pu">${countryFlag(j.country)} ${j.country}</span>`:''}
+      </div>
+      <p style="font-size:12px;color:var(--txm);line-height:1.7;border-left:2px solid var(--br);padding-left:10px">${j.why}</p>
     </div>
-    <p style="font-size:12px;color:var(--txm);line-height:1.7;border-left:2px solid var(--br);padding-left:10px">${j.why}</p>
-  </div>`;
+    <div class="sl2">Next action / notes</div>
+    <textarea class="notes-box" placeholder="Log calls, next steps, what was said..." onchange="saveNote(${j.id},this.value)">${j.notes||''}</textarea>`;
+
   if(j.contacts&&j.contacts.length){
-    h+=`<div class="sl2">Contacts to reach</div>`;
-    h+=j.contacts.map(c=>`<div class="con">
-      <div class="ctp"><div class="cav">${ini(c.name)}</div><div><div class="cnm">${c.name}</div><div class="cro">${c.role||''}</div></div></div>
-      ${c.email?`<div class="cli"><i class="ti ti-mail" style="font-size:13px;color:var(--txf)" aria-hidden="true"></i>
-        <span style="color:${c.emailGuessed?'var(--amber)':'var(--blue)'}">${c.email}</span>
-        <span class="bg ${c.emailGuessed?'am':'gr'}" style="font-size:9px">${c.emailGuessed?'Likely format':'Known'}</span>
-        <button onclick="navigator.clipboard.writeText('${c.email}')" style="font-size:10px;padding:1px 6px;margin-left:auto"><i class="ti ti-copy" aria-hidden="true"></i></button></div>`:''}
-      ${c.linkedin?`<div class="cli"><i class="ti ti-brand-linkedin" style="font-size:13px;color:var(--blue)" aria-hidden="true"></i><a href="${c.linkedin}" target="_blank" style="color:var(--blue)">View on LinkedIn →</a></div>`:''}
-      ${!c.email&&!c.linkedin&&c.name&&c.name!=='Search LinkedIn'?`<div class="cli"><i class="ti ti-brand-linkedin" style="font-size:13px;color:var(--blue)" aria-hidden="true"></i><a href="https://www.linkedin.com/search/results/people/?keywords=${encodeURIComponent(c.name)}" target="_blank" style="color:var(--blue)">Find ${c.name.split(' ')[0]} on LinkedIn →</a></div>`:''}
-    </div>`).join('');
+    h+=`<div class="sl2">Contacts</div>`;
+    h+=j.contacts.map(c=>`
+      <div class="con">
+        <div class="ctp">
+          <div class="cav">${ini(c.name)}</div>
+          <div><div class="cnm">${c.name}</div><div class="cro">${c.role||''}</div></div>
+        </div>
+        ${c.email?`<div class="cli">
+          <i class="ti ti-mail" style="font-size:13px;color:var(--txf)" aria-hidden="true"></i>
+          <span style="color:${c.emailGuessed?'var(--amber)':'var(--blue)'}">${c.email}</span>
+          <span class="bg ${c.emailGuessed?'am':'gr'}" style="font-size:9px">${c.emailGuessed?'Likely format':'Confirmed'}</span>
+          <button onclick="navigator.clipboard.writeText('${c.email}')" style="font-size:10px;padding:1px 6px;margin-left:auto" title="Copy email"><i class="ti ti-copy" aria-hidden="true"></i></button>
+        </div>`:''}
+        ${c.linkedin?`<div class="cli">
+          <i class="ti ti-brand-linkedin" style="font-size:13px;color:var(--blue)" aria-hidden="true"></i>
+          <a href="${c.linkedin}" target="_blank">View on LinkedIn →</a>
+        </div>`:`<div class="cli">
+          <i class="ti ti-brand-linkedin" style="font-size:13px;color:var(--blue)" aria-hidden="true"></i>
+          <a href="https://www.linkedin.com/search/results/people/?keywords=${encodeURIComponent(c.name)}" target="_blank">Find ${c.name.split(' ')[0]} on LinkedIn →</a>
+        </div>`}
+      </div>`).join('');
   } else {
-    h+=`<div class="emp" style="height:130px"><i class="ti ti-user-search" aria-hidden="true"></i><p>Click "Find contacts" to identify<br>who to approach</p></div>`;
+    h+=`<div class="sl2">Contacts</div><div class="emp" style="height:100px"><i class="ti ti-user-search" aria-hidden="true"></i><p>Click "Find contacts" to identify<br>who to approach</p></div>`;
   }
-  rc.innerHTML=h;render();
+  rc.innerHTML=h;
+  render();
 }
 
-function chgSt(id,s){const j=jobs.find(x=>x.id===id);if(j){j.status=s;save();render();if(sel===id)selectJob(id)}}
+function saveNote(id,val){
+  const j=jobs.find(x=>x.id===id);
+  if(j){j.notes=val;save()}
+}
+
+function chgSt(id,s){
+  const j=jobs.find(x=>x.id===id);
+  if(j){j.status=s;save();render();if(sel===id)selectJob(id)}
+}
 
 function delJob(id){
-  if(!confirm('Remove?'))return;
+  if(!confirm('Remove this opportunity?'))return;
   jobs=jobs.filter(x=>x.id!==id);
-  if(sel===id){sel=null;document.getElementById('rpT').textContent='Select an opportunity';document.getElementById('fBtn').style.display='none';document.getElementById('comp').style.display='none';document.getElementById('rc').innerHTML='<div class="emp"><i class="ti ti-flame" aria-hidden="true"></i><p>Select an opportunity</p></div>'}
+  if(sel===id){
+    sel=null;
+    document.getElementById('rpT').textContent='Select an opportunity';
+    document.getElementById('fBtn').style.display='none';
+    document.getElementById('comp').style.display='none';
+    document.getElementById('rc').innerHTML='<div class="emp"><i class="ti ti-flame" aria-hidden="true"></i><p>Select an opportunity</p></div>';
+  }
   save();render();
 }
 
-function toggleAdd(){const f=document.getElementById('af');f.classList.toggle('open');if(f.classList.contains('open'))document.getElementById('fTi').focus()}
+function toggleAdd(){
+  const f=document.getElementById('af');
+  f.classList.toggle('open');
+  if(f.classList.contains('open'))document.getElementById('fTi').focus();
+}
 
 function addJob(){
-  const ti=document.getElementById('fTi').value.trim(),co=document.getElementById('fCo').value.trim();
+  const ti=document.getElementById('fTi').value.trim();
+  const co=document.getElementById('fCo').value.trim();
   if(!ti||!co){alert('Mandate and company required.');return}
-  jobs.push({id:Date.now(),title:ti,company:co,location:document.getElementById('fLo').value.trim(),urgency:document.getElementById('fUr').value,type:document.getElementById('fTy').value,pe:document.getElementById('fPE').value.trim(),why:document.getElementById('fNo').value.trim(),status:'to-contact',contacts:[]});
-  save();['fTi','fCo','fLo','fPE','fNo'].forEach(i=>document.getElementById(i).value='');
+  jobs.unshift({
+    id:Date.now(),title:ti,company:co,
+    country:document.getElementById('fCt').value,
+    location:document.getElementById('fLo').value.trim(),
+    urgency:document.getElementById('fUr').value,
+    type:document.getElementById('fTy').value,
+    pe:document.getElementById('fPE').value.trim(),
+    why:document.getElementById('fNo').value.trim(),
+    status:'to-contact',notes:'',contacts:[],isNew:true,
+    source:'manual',foundAt:new Date().toISOString()
+  });
+  save();
+  ['fTi','fCo','fLo','fPE','fNo'].forEach(i=>document.getElementById(i).value='');
   toggleAdd();render();
 }
 
 async function findContacts(){
   const j=jobs.find(x=>x.id===sel);if(!j)return;
   const btn=document.getElementById('fBtn');
-  btn.disabled=true;btn.innerHTML='<div class="dots"><span></span><span></span><span></span></div>';
+  btn.disabled=true;
+  btn.innerHTML='<div class="dots"><span></span><span></span><span></span></div>';
   const prompt=`You are a senior executive search researcher specialising in hospitality turnarounds and transformation.
 
-For this specific opportunity, identify 2-3 real named individuals who are the right people for Marcos Georgiou to contact directly. These are NOT recruiters — they are the actual decision makers: the CEO, founder, PE partner, administrator, or restructuring partner who controls this mandate.
+For this opportunity, identify 2-3 real named individuals who are the RIGHT principals for Marcos Georgiou to contact. These must be the actual decision makers — CEO, founder, PE managing partner, or restructuring administrator. NEVER suggest a recruiter or HR contact.
 
 Opportunity:
 - Mandate: ${j.title}
-- Company/firm: ${j.company}
-- Backer/owner: ${j.pe||'n/a'}
+- Company: ${j.company}
+- Country: ${j.country||'UK'}
+- PE/Owner: ${j.pe||'n/a'}
 - Type: ${j.type}
 - Context: ${j.why}
 
-For each person:
-1. Real, specific name (not placeholder)
-2. Their actual current title
-3. Email if publicly known, OR most likely format (e.g. firstname@company.com) — flag guessed
+For each person provide:
+1. Real full name
+2. Current title
+3. Email if publicly known, otherwise most likely format — mark emailGuessed:true
 4. LinkedIn URL if known
 
 Respond ONLY with JSON, no other text:
 [{"name":"Full Name","role":"Current Title","email":"email or null","emailGuessed":true,"linkedin":"url or null"}]`;
   try{
-    const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-6',max_tokens:800,messages:[{role:'user',content:prompt}]})});
+    const res=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({model:'claude-sonnet-4-6',max_tokens:800,messages:[{role:'user',content:prompt}]})
+    });
     const data=await res.json();
     const txt=data.content.map(b=>b.text||'').join('');
     j.contacts=JSON.parse(txt.replace(/```json|```/g,'').trim());
+    save();selectJob(j.id);
   }catch(e){
-    // Known principals per company — pre-researched fallbacks
-    const known={
-      'TGI Fridays UK':'Phil Broad,President of TGI Fridays International Franchising',
-      'Pizza Hut UK':'Nicolas Burquier,Managing Director International (Yum! Brands)',
-      'BrewDog UK':'James Taylor,CEO Tilray UK',
-      'Greene King':'Nick Mackenzie,CEO Greene King',
-      'Azzurri Group':'Steve Holmes,CEO Azzurri Group',
-      'Gusto Italian':'Cherry Equity Partners team,Managing Partner',
-      'Dishoom':'Brian Trollip,CEO Dishoom',
-      'Flat Iron':'Tom Byng,CEO Flat Iron',
-      'Arcturus Group':'Jason Cotta,CEO Arcturus Group',
-      'The Restaurant Group':'Andy Hornby,CEO The Restaurant Group',
-      'TowerBrook Capital Partners':'Jonathan Bilzin,Managing Director TowerBrook',
-      'Breal Capital / Calveton':'Simon Wilkinson,Operating Partner',
-      'Cherry Equity Partners':'Cherry Equity team,Managing Partner',
-      'Evolv Collection':'Simon Wilkinson,Operating Partner (Breal/Calveton)',
-      'AlixPartners':'Clare Kennedy,Partner AlixPartners',
-      'Interpath Advisory':'Blair Nimmo,CEO Interpath Advisory',
-      'FTI Consulting':'Rhys Sherwood,Managing Director FTI Restructuring',
+    // Named fallbacks
+    const fallbacks={
+      'TGI Fridays':'Blair Nimmo|CEO, Interpath Advisory',
+      'Pizza Hut':'Nicolas Burquier|MD International, Yum! Brands',
+      'BrewDog':'Irwin Simon|CEO, Tilray Brands',
+      'Greene King':'Nick Mackenzie|CEO, Greene King',
+      'Azzurri':'Steve Holmes|CEO, Azzurri Group',
+      'Dishoom':'Brian Trollip|CEO, Dishoom',
+      'Flat Iron':'Tom Byng|CEO, Flat Iron',
+      'Arcturus':'Jason Cotta|CEO, Arcturus Group',
+      'AlixPartners':'Clare Kennedy|Partner, AlixPartners',
+      'Interpath':'Blair Nimmo|CEO, Interpath Advisory',
+      'FTI':'Rhys Sherwood|MD, FTI Consulting Restructuring',
+      'SSP':'Patrick Coveney|CEO, SSP Group',
+      'Big Mamma':'Victor Lugger|Co-Founder & CEO, Big Mamma',
+      'Vapiano':'Cornelius Everke|CEO, Vapiano',
+      'Areas':'Óscar Vela|Global CEO, Areas',
     };
-    const match=Object.keys(known).find(k=>j.company.includes(k)||k.includes(j.company.split(' ')[0]));
-    if(match){
-      const[name,role]=known[match].split(',');
+    const key=Object.keys(fallbacks).find(k=>j.company.toLowerCase().includes(k.toLowerCase()));
+    if(key){
+      const[name,role]=fallbacks[key].split('|');
       j.contacts=[{name,role,email:null,emailGuessed:false,linkedin:`https://www.linkedin.com/search/results/people/?keywords=${encodeURIComponent(name)}`}];
     } else {
-      j.contacts=[{name:j.company+' — principal',role:'Search for CEO / Managing Partner / Administrator',email:null,emailGuessed:false,linkedin:`https://www.linkedin.com/search/results/people/?keywords=${encodeURIComponent(j.company+' CEO')}`}];
+      j.contacts=[{name:`${j.company} — Principal`,role:'CEO / Managing Partner / Administrator',email:null,emailGuessed:false,linkedin:`https://www.linkedin.com/search/results/people/?keywords=${encodeURIComponent(j.company+' CEO')}`}];
     }
+    save();selectJob(j.id);
   }
-  save();selectJob(j.id);
-  btn.disabled=false;btn.innerHTML='<i class="ti ti-user-search" aria-hidden="true"></i> Refresh';
+  btn.disabled=false;
+  btn.innerHTML='<i class="ti ti-user-search" aria-hidden="true"></i> Refresh';
 }
 
 async function draftEmail(){
   const j=jobs.find(x=>x.id===sel);if(!j)return;
-  const out=document.getElementById('drft'),spin=document.getElementById('spin');
-  out.value='';out.readOnly=true;spin.style.display='flex';
+  const out=document.getElementById('drft');
+  const spin=document.getElementById('spin');
   const c=j.contacts&&j.contacts[0];
-  const prompt=`Write a sharp outreach from Marcos Georgiou to ${c?c.name+' ('+c.role+')':'the relevant decision maker'} regarding: ${j.title} at ${j.company}.
+  out.value='';out.readOnly=true;spin.style.display='flex';
+  const prompt=`Write a sharp peer-to-peer outreach email from Marcos Georgiou to ${c?c.name+' ('+c.role+')':'the relevant principal'} regarding: ${j.title} at ${j.company}.
 
 About Marcos: ${PROFILE}
 Situation: ${j.why}
+${j.notes?'Marcos has noted: '+j.notes:''}
 
 Requirements:
-- Line 1: "Subject: ..."
-- Tone: peer-to-peer, direct, no fluff
-- Open with something specific about their current situation (admin, PE acquisition, turnaround, expansion)
-- Show he's done this before with a number (200+ launches, 23 countries, £14m budget)
-- Short ask — 15-minute call
-- Under 160 words in body
+- Line 1: "Subject: ..." (specific to their situation, not generic)
+- Tone: peer-to-peer, senior operator to senior operator — not a job application
+- Open with 1 sentence specific to what is happening at their company right now
+- 2 short paragraphs: what he brings (with a real number), the ask (15-min call)
+- Never: "I hope this email finds you", "I am writing to", lists of skills, formal closings
+- Under 150 words body
 - Close: Marcos Georgiou`;
   try{
-    const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-6',max_tokens:800,messages:[{role:'user',content:prompt}]})});
+    const res=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({model:'claude-sonnet-4-6',max_tokens:800,messages:[{role:'user',content:prompt}]})
+    });
     const data=await res.json();
     out.value=data.content.map(b=>b.text||'').join('');
   }catch(e){out.value='Error generating draft. Check connection.'}
   spin.style.display='none';out.readOnly=false;
 }
 
-function copyDraft(){const t=document.getElementById('drft').value;if(t)navigator.clipboard.writeText(t)}
-
-function exportCSV(){
-  const h=['#','Mandate','Company','Type','Urgency','PE/Backer','Status','Context','Contacts'];
-  const rows=jobs.map((j,i)=>[i+1,j.title,j.company,TLBL[j.type],URGL[j.urgency],j.pe||'',SLBL[j.status],j.why,(j.contacts||[]).map(c=>c.name+(c.email?' <'+c.email+'>':'')).join(' | ')].map(v=>`"${String(v).replace(/"/g,'""')}"`).join(','));
-  const blob=new Blob([[h.join(','),...rows].join('\n')],{type:'text/csv'});
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='marcos_transformation_targets.csv';a.click();
+function copyDraft(){
+  const t=document.getElementById('drft').value;
+  if(t)navigator.clipboard.writeText(t);
 }
 
-render();
+function exportCSV(){
+  const h=['#','Mandate','Company','Country','Location','Type','Urgency','PE/Backer','Status','Notes','Context','Contacts'];
+  const rows=jobs.map((j,i)=>[
+    i+1,j.title,j.company,j.country||'UK',j.location||'',
+    TLBL[j.type],URGL[j.urgency],j.pe||'',SLBL[j.status],
+    j.notes||'',j.why,
+    (j.contacts||[]).map(c=>c.name+(c.email?' <'+c.email+'>':'')).join(' | ')
+  ].map(v=>`"${String(v).replace(/"/g,'""')}"`).join(','));
+  const blob=new Blob([[h.join(','),...rows].join('\n')],{type:'text/csv'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download='marcos_intelligence.csv';a.click();
+}
+
+loadJobs();
 </script>
 </body>
 </html>
