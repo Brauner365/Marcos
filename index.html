@@ -10,52 +10,20 @@
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --ink:       #0A0A0F;
-  --ink2:      #12121A;
-  --ink3:      #1C1C28;
-  --rule:      #252535;
-  --rule2:     #333348;
-  --cream:     #F5F0E8;
-  --cream2:    #D8D0C0;
-  --cream3:    #9A9080;
-  --gold:      #C9A84C;
-  --gold-dim:  rgba(201,168,76,0.15);
-  --gold-line: rgba(201,168,76,0.3);
-  --sage:      #6B7F6E;
-  --sage-dim:  rgba(107,127,110,0.15);
-  --rose:      #C4614A;
-  --rose-dim:  rgba(196,97,74,0.14);
-  --slate:     #5B7BAA;
-  --slate-dim: rgba(91,123,170,0.14);
+  --ink:#0A0A0F;--ink2:#12121A;--ink3:#1C1C28;
+  --rule:#252535;--rule2:#333348;
+  --cream:#F5F0E8;--cream2:#D8D0C0;--cream3:#9A9080;
+  --gold:#C9A84C;--gold-dim:rgba(201,168,76,0.15);--gold-line:rgba(201,168,76,0.3);
+  --sage:#6B7F6E;--sage-dim:rgba(107,127,110,0.15);
+  --rose:#C4614A;--rose-dim:rgba(196,97,74,0.14);
+  --slate:#5B7BAA;--slate-dim:rgba(91,123,170,0.14);
 }
 html,body{height:100%;overflow:hidden}
 body{font-family:'DM Sans',system-ui,sans-serif;background:var(--ink);color:var(--cream);font-size:13px;line-height:1.5;-webkit-font-smoothing:antialiased}
-
-/* ── SHELL ── */
 .shell{display:grid;grid-template-rows:auto auto 1fr;height:100vh}
-
-/* ── MASTHEAD ── */
-.masthead{
-  background:var(--ink2);
-  border-bottom:1px solid var(--rule);
-  padding:0 28px;
-  height:60px;
-  display:flex;
-  align-items:center;
-  gap:20px;
-}
-.brand{
-  font-family:'Playfair Display',Georgia,serif;
-  font-size:17px;
-  font-weight:400;
-  color:var(--cream);
-  letter-spacing:.02em;
-  white-space:nowrap;
-}
-.brand em{
-  font-style:normal;
-  color:var(--gold);
-}
+.masthead{background:var(--ink2);border-bottom:1px solid var(--rule);padding:0 28px;height:60px;display:flex;align-items:center;gap:20px}
+.brand{font-family:'Playfair Display',Georgia,serif;font-size:17px;font-weight:400;color:var(--cream);letter-spacing:.02em;white-space:nowrap}
+.brand em{font-style:normal;color:var(--gold)}
 .masthead-div{width:1px;height:20px;background:var(--rule2)}
 .masthead-sub{font-size:11px;color:var(--cream3);font-weight:300;white-space:nowrap}
 .masthead-right{margin-left:auto;display:flex;align-items:center;gap:12px}
@@ -63,127 +31,41 @@ body{font-family:'DM Sans',system-ui,sans-serif;background:var(--ink);color:var(
 @keyframes livepulse{0%,100%{opacity:1}50%{opacity:.3}}
 .sync-txt{font-size:11px;color:var(--cream3)}
 .new-flag{background:var(--rose);color:var(--cream);font-size:10px;font-weight:500;padding:2px 9px;border-radius:2px;display:none;letter-spacing:.3px}
-.mbtn{
-  padding:7px 18px;
-  border:1px solid var(--rule2);
-  background:transparent;
-  color:var(--cream2);
-  font-family:'DM Sans',sans-serif;
-  font-size:12px;
-  cursor:pointer;
-  border-radius:2px;
-  transition:all .15s;
-  white-space:nowrap;
-  display:flex;align-items:center;gap:7px;
-}
+.mbtn{padding:7px 18px;border:1px solid var(--rule2);background:transparent;color:var(--cream2);font-family:'DM Sans',sans-serif;font-size:12px;cursor:pointer;border-radius:2px;transition:all .15s;white-space:nowrap;display:flex;align-items:center;gap:7px}
 .mbtn:hover{border-color:var(--cream3);color:var(--cream)}
 .mbtn.gold{background:var(--gold);border-color:var(--gold);color:var(--ink);font-weight:500}
 .mbtn.gold:hover{background:#b8943d;border-color:#b8943d}
 .mbtn:disabled{opacity:.3;cursor:default}
-
-/* ── SCOREBOARD ── */
-.scoreboard{
-  background:var(--ink2);
-  border-bottom:1px solid var(--rule);
-  display:grid;
-  grid-template-columns:repeat(6,1fr);
-}
-.score{
-  padding:14px 20px;
-  border-right:1px solid var(--rule);
-  cursor:pointer;
-  transition:background .12s;
-  position:relative;
-}
+.scoreboard{background:var(--ink2);border-bottom:1px solid var(--rule);display:grid;grid-template-columns:repeat(6,1fr)}
+.score{padding:14px 20px;border-right:1px solid var(--rule);cursor:pointer;transition:background .12s;position:relative}
 .score:last-child{border-right:none}
 .score:hover{background:var(--ink3)}
 .score.on{background:var(--ink3)}
 .score.on::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--gold)}
 .score-n{font-family:'Playfair Display',serif;font-size:26px;font-weight:400;line-height:1;color:var(--cream)}
 .score-l{font-size:10px;color:var(--cream3);margin-top:4px;font-weight:300}
-
-/* ── SPLIT ── */
 .split{display:grid;grid-template-columns:400px 1fr;min-height:0;overflow:hidden}
-
-/* ── LIST COLUMN ── */
-.list-col{
-  border-right:1px solid var(--rule);
-  display:flex;
-  flex-direction:column;
-  min-height:0;
-  background:var(--ink2);
-}
-.list-filters{
-  padding:14px 20px;
-  border-bottom:1px solid var(--rule);
-  display:flex;
-  gap:8px;
-  align-items:center;
-  flex-shrink:0;
-}
-.fsearch{
-  flex:1;
-  position:relative;
-}
-.fsearch input{
-  width:100%;
-  padding:8px 12px 8px 34px;
-  background:var(--ink3);
-  border:1px solid var(--rule);
-  border-radius:2px;
-  color:var(--cream);
-  font-family:'DM Sans',sans-serif;
-  font-size:12px;
-  outline:none;
-  transition:border .15s;
-}
+.list-col{border-right:1px solid var(--rule);display:flex;flex-direction:column;min-height:0;background:var(--ink2)}
+.list-filters{padding:14px 20px;border-bottom:1px solid var(--rule);display:flex;gap:8px;align-items:center;flex-shrink:0}
+.fsearch{flex:1;position:relative}
+.fsearch input{width:100%;padding:8px 12px 8px 34px;background:var(--ink3);border:1px solid var(--rule);border-radius:2px;color:var(--cream);font-family:'DM Sans',sans-serif;font-size:12px;outline:none;transition:border .15s}
 .fsearch input::placeholder{color:var(--cream3)}
 .fsearch input:focus{border-color:var(--rule2)}
 .fsearch svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:14px;height:14px;stroke:var(--cream3);fill:none;stroke-width:2}
-.fsel{
-  padding:8px 10px;
-  background:var(--ink3);
-  border:1px solid var(--rule);
-  border-radius:2px;
-  color:var(--cream2);
-  font-family:'DM Sans',sans-serif;
-  font-size:12px;
-  cursor:pointer;
-  outline:none;
-}
-
+.fsel{padding:8px 10px;background:var(--ink3);border:1px solid var(--rule);border-radius:2px;color:var(--cream2);font-family:'DM Sans',sans-serif;font-size:12px;cursor:pointer;outline:none}
 .list-scroll{flex:1;overflow-y:auto}
 .list-scroll::-webkit-scrollbar{width:3px}
 .list-scroll::-webkit-scrollbar-track{background:transparent}
 .list-scroll::-webkit-scrollbar-thumb{background:var(--rule2)}
-
-/* ── OPPORTUNITY ROW ── */
-.orow{
-  padding:16px 20px 14px;
-  border-bottom:1px solid var(--rule);
-  cursor:pointer;
-  transition:background .12s;
-  position:relative;
-}
+.orow{padding:16px 20px 14px;border-bottom:1px solid var(--rule);cursor:pointer;transition:background .12s;position:relative}
 .orow:hover{background:var(--ink3)}
-.orow.on{
-  background:var(--ink3);
-  border-left:2px solid var(--gold);
-  padding-left:18px;
-}
+.orow.on{background:var(--ink3);border-left:2px solid var(--gold);padding-left:18px}
 .orow.fresh{border-left:2px solid var(--rose);padding-left:18px}
 .orow.on.fresh{border-left:2px solid var(--gold);padding-left:18px}
 .orow-co{font-size:14px;font-weight:500;color:var(--cream);margin-bottom:2px;line-height:1.3}
 .orow-role{font-size:11px;color:var(--cream3);margin-bottom:9px;font-weight:300}
 .orow-chips{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
-.chip{
-  font-size:10px;
-  padding:2px 8px;
-  border:1px solid;
-  border-radius:2px;
-  font-weight:400;
-  white-space:nowrap;
-}
+.chip{font-size:10px;padding:2px 8px;border:1px solid;border-radius:2px;font-weight:400;white-space:nowrap}
 .chip-hot{color:var(--rose);border-color:rgba(196,97,74,.35);background:var(--rose-dim)}
 .chip-warm{color:var(--gold);border-color:var(--gold-line);background:var(--gold-dim)}
 .chip-cool{color:var(--slate);border-color:rgba(91,123,170,.3);background:var(--slate-dim)}
@@ -194,195 +76,53 @@ body{font-family:'DM Sans',system-ui,sans-serif;background:var(--ink);color:var(
 .chip-interim{color:var(--cream3);border-color:var(--rule2);background:transparent}
 .chip-eu{color:#9B8FCC;border-color:rgba(155,143,204,.3);background:rgba(155,143,204,.1)}
 .chip-contacts{color:var(--sage);border-color:rgba(107,127,110,.3);background:var(--sage-dim)}
-.sdot{
-  position:absolute;
-  top:18px;right:18px;
-  width:7px;height:7px;
-  border-radius:50%;
-}
-.sd-tc{background:var(--rule2)}
-.sd-ap{background:var(--gold)}
-.sd-in{background:var(--sage)}
-.sd-cl{background:var(--rose)}
-.fresh-ring{
-  position:absolute;top:18px;right:18px;
-  width:7px;height:7px;border-radius:50%;
-  background:var(--rose);
-  animation:livepulse 2s infinite;
-}
-
-/* ── DETAIL COLUMN ── */
+.sdot{position:absolute;top:18px;right:18px;width:7px;height:7px;border-radius:50%}
+.sd-tc{background:var(--rule2)}.sd-ap{background:var(--gold)}.sd-in{background:var(--sage)}.sd-cl{background:var(--rose)}
+.fresh-ring{position:absolute;top:18px;right:18px;width:7px;height:7px;border-radius:50%;background:var(--rose);animation:livepulse 2s infinite}
 .detail-col{display:flex;flex-direction:column;min-height:0;background:var(--ink)}
-
-.d-empty{
-  flex:1;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  gap:16px;
-  padding:60px;
-}
-.d-empty-stat{
-  font-family:'Playfair Display',serif;
-  font-size:80px;
-  font-weight:400;
-  color:var(--rule2);
-  line-height:1;
-  letter-spacing:-3px;
-}
-.d-empty-label{
-  font-size:13px;
-  color:var(--cream3);
-  text-align:center;
-  line-height:1.8;
-  max-width:26ch;
-  font-weight:300;
-}
-
+.d-empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:60px}
+.d-empty-stat{font-family:'Playfair Display',serif;font-size:80px;font-weight:400;color:var(--rule2);line-height:1;letter-spacing:-3px}
+.d-empty-label{font-size:13px;color:var(--cream3);text-align:center;line-height:1.8;max-width:26ch;font-weight:300}
 .d-inner{display:none;flex-direction:column;flex:1;min-height:0;overflow:hidden}
-
-/* detail masthead */
-.d-head{
-  padding:24px 32px 20px;
-  border-bottom:1px solid var(--rule);
-  flex-shrink:0;
-}
-.d-co{
-  font-family:'Playfair Display',serif;
-  font-size:26px;
-  font-weight:400;
-  color:var(--cream);
-  letter-spacing:.01em;
-  margin-bottom:4px;
-  line-height:1.2;
-}
+.d-head{padding:24px 32px 20px;border-bottom:1px solid var(--rule);flex-shrink:0}
+.d-co{font-family:'Playfair Display',serif;font-size:26px;font-weight:400;color:var(--cream);letter-spacing:.01em;margin-bottom:4px;line-height:1.2}
 .d-role{font-size:13px;color:var(--cream3);margin-bottom:14px;font-weight:300}
 .d-meta{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px;align-items:center}
 .d-acts{display:flex;gap:10px;align-items:center}
-
-/* scrollable body */
 .d-body{flex:1;overflow-y:auto;padding:0}
 .d-body::-webkit-scrollbar{width:3px}
 .d-body::-webkit-scrollbar-track{background:transparent}
 .d-body::-webkit-scrollbar-thumb{background:var(--rule2)}
-
 .d-section{padding:24px 32px;border-bottom:1px solid var(--rule)}
 .d-section:last-child{border-bottom:none}
 .d-section-hd{font-size:11px;font-weight:500;color:var(--cream3);letter-spacing:.5px;margin-bottom:12px}
 .intel-para{font-size:13px;color:var(--cream2);line-height:1.8;max-width:58ch;font-weight:300}
-
-/* contacts */
 .contact-row{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--rule)}
 .contact-row:first-child{padding-top:0}
 .contact-row:last-child{border-bottom:none;padding-bottom:0}
-.c-av{
-  width:38px;height:38px;
-  border-radius:50%;
-  background:var(--ink3);
-  border:1px solid var(--rule2);
-  display:flex;align-items:center;justify-content:center;
-  font-size:11px;font-weight:500;
-  color:var(--cream3);
-  flex-shrink:0;
-  letter-spacing:.5px;
-  font-family:'DM Sans',sans-serif;
-}
+.c-av{width:38px;height:38px;border-radius:50%;background:var(--ink3);border:1px solid var(--rule2);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;color:var(--cream3);flex-shrink:0;letter-spacing:.5px;font-family:'DM Sans',sans-serif}
 .c-body{flex:1;min-width:0}
 .c-name{font-size:13px;font-weight:500;color:var(--cream);margin-bottom:2px}
 .c-title{font-size:11px;color:var(--cream3);margin-bottom:10px;font-weight:300}
 .c-links{display:flex;flex-direction:column;gap:5px}
-.c-link{
-  display:inline-flex;align-items:center;gap:8px;
-  font-size:12px;
-  color:var(--cream2);
-  text-decoration:none;
-  padding:6px 12px;
-  border:1px solid var(--rule);
-  border-radius:2px;
-  background:var(--ink3);
-  transition:all .15s;
-  width:fit-content;
-  max-width:100%;
-  font-weight:300;
-}
+.c-link{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--cream2);text-decoration:none;padding:6px 12px;border:1px solid var(--rule);border-radius:2px;background:var(--ink3);transition:all .15s;width:fit-content;max-width:100%;font-weight:300}
 .c-link:hover{border-color:var(--rule2);color:var(--cream)}
 .c-link svg{width:13px;height:13px;flex-shrink:0}
-.c-link.email{color:var(--cream2)}
 .c-link.email svg{stroke:var(--sage);fill:none;stroke-width:2}
-.c-link.li{color:var(--cream2)}
 .c-link.li svg{fill:#0A66C2}
-.c-badge{
-  font-size:9px;padding:2px 6px;border-radius:2px;font-weight:500;
-  margin-left:4px;flex-shrink:0;
-}
+.c-badge{font-size:9px;padding:2px 6px;border-radius:2px;font-weight:500;margin-left:4px;flex-shrink:0}
 .cb-conf{background:var(--sage-dim);color:var(--sage);border:1px solid rgba(107,127,110,.3)}
 .cb-guess{background:var(--gold-dim);color:var(--gold);border:1px solid var(--gold-line)}
-.c-copy{
-  margin-left:auto;flex-shrink:0;
-  opacity:0;transition:opacity .15s;
-  cursor:pointer;padding:0 0 0 8px;
-  color:var(--cream3);
-}
+.c-copy{margin-left:auto;flex-shrink:0;opacity:0;transition:opacity .15s;cursor:pointer;padding:0 0 0 8px;color:var(--cream3)}
 .c-link:hover .c-copy{opacity:1}
-.no-contacts{
-  padding:20px 0;
-  font-size:12px;
-  color:var(--cream3);
-  font-weight:300;
-  font-style:italic;
-}
-
-/* notes + status */
-.notes-ta{
-  width:100%;
-  padding:12px;
-  background:var(--ink3);
-  border:1px solid var(--rule);
-  border-radius:2px;
-  color:var(--cream);
-  font-family:'DM Sans',sans-serif;
-  font-size:12px;
-  resize:vertical;
-  min-height:64px;
-  line-height:1.7;
-  outline:none;
-  font-weight:300;
-  transition:border .15s;
-}
+.no-contacts{padding:20px 0;font-size:12px;color:var(--cream3);font-weight:300;font-style:italic}
+.notes-ta{width:100%;padding:12px;background:var(--ink3);border:1px solid var(--rule);border-radius:2px;color:var(--cream);font-family:'DM Sans',sans-serif;font-size:12px;resize:vertical;min-height:64px;line-height:1.7;outline:none;font-weight:300;transition:border .15s}
 .notes-ta::placeholder{color:var(--cream3)}
 .notes-ta:focus{border-color:var(--rule2)}
 .status-row{display:flex;align-items:center;gap:12px;margin-bottom:14px}
 .status-lbl{font-size:12px;color:var(--cream3);font-weight:300}
-.status-sel{
-  padding:6px 12px;
-  background:var(--ink3);
-  border:1px solid var(--rule);
-  border-radius:2px;
-  color:var(--cream2);
-  font-family:'DM Sans',sans-serif;
-  font-size:12px;
-  cursor:pointer;
-  outline:none;
-}
-
-/* draft */
-.draft-ta{
-  width:100%;
-  padding:14px;
-  background:var(--ink3);
-  border:1px solid var(--rule);
-  border-radius:2px;
-  color:var(--cream);
-  font-family:'DM Sans',sans-serif;
-  font-size:12px;
-  resize:vertical;
-  min-height:130px;
-  line-height:1.8;
-  outline:none;
-  font-weight:300;
-  transition:border .15s;
-}
+.status-sel{padding:6px 12px;background:var(--ink3);border:1px solid var(--rule);border-radius:2px;color:var(--cream2);font-family:'DM Sans',sans-serif;font-size:12px;cursor:pointer;outline:none}
+.draft-ta{width:100%;padding:14px;background:var(--ink3);border:1px solid var(--rule);border-radius:2px;color:var(--cream);font-family:'DM Sans',sans-serif;font-size:12px;resize:vertical;min-height:130px;line-height:1.8;outline:none;font-weight:300;transition:border .15s}
 .draft-ta::placeholder{color:var(--cream3);font-style:italic}
 .draft-ta:focus{border-color:var(--rule2)}
 .ai-think{display:none;align-items:center;gap:9px;margin-bottom:12px}
@@ -392,62 +132,24 @@ body{font-family:'DM Sans',system-ui,sans-serif;background:var(--ink);color:var(
 .ai-think-dots span:nth-child(3){animation-delay:.4s}
 @keyframes dp{0%,80%,100%{opacity:.2}40%{opacity:1}}
 .ai-think-lbl{font-size:11px;color:var(--cream3);font-weight:300;font-style:italic}
-
-/* modal */
-.modal-bg{
-  display:none;position:fixed;inset:0;
-  background:rgba(0,0,0,.75);
-  z-index:200;align-items:center;justify-content:center;
-  backdrop-filter:blur(6px);
-}
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:200;align-items:center;justify-content:center;backdrop-filter:blur(6px)}
 .modal-bg.on{display:flex}
-.modal{
-  background:var(--ink2);
-  border:1px solid var(--rule2);
-  border-radius:4px;
-  padding:28px 28px 24px;
-  width:560px;max-width:95vw;max-height:90vh;overflow-y:auto;
-}
-.modal-hd{
-  font-family:'Playfair Display',serif;
-  font-size:20px;color:var(--cream);
-  margin-bottom:22px;
-  font-weight:400;
-}
+.modal{background:var(--ink2);border:1px solid var(--rule2);border-radius:4px;padding:28px 28px 24px;width:560px;max-width:95vw;max-height:90vh;overflow-y:auto}
+.modal-hd{font-family:'Playfair Display',serif;font-size:20px;color:var(--cream);margin-bottom:22px;font-weight:400}
 .mf{margin-bottom:14px}
 .mf label{display:block;font-size:11px;color:var(--cream3);margin-bottom:5px;font-weight:300;letter-spacing:.2px}
-.mf input,.mf select,.mf textarea{
-  width:100%;
-  padding:9px 12px;
-  background:var(--ink3);
-  border:1px solid var(--rule);
-  border-radius:2px;
-  color:var(--cream);
-  font-family:'DM Sans',sans-serif;
-  font-size:12px;
-  outline:none;
-  transition:border .15s;
-  font-weight:300;
-}
+.mf input,.mf select,.mf textarea{width:100%;padding:9px 12px;background:var(--ink3);border:1px solid var(--rule);border-radius:2px;color:var(--cream);font-family:'DM Sans',sans-serif;font-size:12px;outline:none;transition:border .15s;font-weight:300}
 .mf input:focus,.mf select:focus,.mf textarea:focus{border-color:var(--rule2)}
 .mf textarea{resize:vertical;min-height:72px;line-height:1.7}
 .mf-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .mf-row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
 .modal-acts{display:flex;gap:10px;margin-top:22px}
-
-@media(max-width:800px){
-  .split{grid-template-columns:1fr}
-  .detail-col{display:none}
-  .split.mob-detail .list-col{display:none}
-  .split.mob-detail .detail-col{display:flex}
-  .scoreboard{grid-template-columns:repeat(3,1fr)}
-}
+@media(max-width:800px){.split{grid-template-columns:1fr}.detail-col{display:none}.split.mob-detail .list-col{display:none}.split.mob-detail .detail-col{display:flex}.scoreboard{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body>
 <div class="shell">
 
-<!-- MASTHEAD -->
 <header class="masthead">
   <div class="brand">Marcos Georgiou <em>·</em> Market Intelligence</div>
   <div class="masthead-div"></div>
@@ -464,38 +166,16 @@ body{font-family:'DM Sans',system-ui,sans-serif;background:var(--ink);color:var(
   </div>
 </header>
 
-<!-- SCOREBOARD -->
 <div class="scoreboard">
-  <div class="score" id="sc-all" onclick="filterScore('')">
-    <div class="score-n" id="sT">—</div>
-    <div class="score-l">Total</div>
-  </div>
-  <div class="score" id="sc-contact" onclick="filterScore('to-contact')">
-    <div class="score-n" id="sN" style="color:var(--cream3)">—</div>
-    <div class="score-l">To contact</div>
-  </div>
-  <div class="score" id="sc-app" onclick="filterScore('applied')">
-    <div class="score-n" id="sA" style="color:var(--gold)">—</div>
-    <div class="score-l">Contacted</div>
-  </div>
-  <div class="score" id="sc-int" onclick="filterScore('interview')">
-    <div class="score-n" id="sI" style="color:var(--sage)">—</div>
-    <div class="score-l">In progress</div>
-  </div>
-  <div class="score" id="sc-hot" onclick="filterUrgency('hot')">
-    <div class="score-n" id="sH" style="color:var(--rose)">—</div>
-    <div class="score-l">Hot — act now</div>
-  </div>
-  <div class="score" id="sc-eu" onclick="filterGeo('Europe')">
-    <div class="score-n" id="sE" style="color:#9B8FCC">—</div>
-    <div class="score-l">Europe &amp; Ireland</div>
-  </div>
+  <div class="score" id="sc-all" onclick="filterScore('')"><div class="score-n" id="sT">—</div><div class="score-l">Total</div></div>
+  <div class="score" id="sc-contact" onclick="filterScore('to-contact')"><div class="score-n" id="sN" style="color:var(--cream3)">—</div><div class="score-l">To contact</div></div>
+  <div class="score" id="sc-app" onclick="filterScore('applied')"><div class="score-n" id="sA" style="color:var(--gold)">—</div><div class="score-l">Contacted</div></div>
+  <div class="score" id="sc-int" onclick="filterScore('interview')"><div class="score-n" id="sI" style="color:var(--sage)">—</div><div class="score-l">In progress</div></div>
+  <div class="score" id="sc-hot" onclick="filterUrgency('hot')"><div class="score-n" id="sH" style="color:var(--rose)">—</div><div class="score-l">Hot — act now</div></div>
+  <div class="score" id="sc-eu" onclick="filterGeo('Europe')"><div class="score-n" id="sE" style="color:#9B8FCC">—</div><div class="score-l">Europe &amp; Ireland</div></div>
 </div>
 
-<!-- SPLIT -->
 <div class="split" id="split">
-
-  <!-- LIST -->
   <div class="list-col">
     <div class="list-filters">
       <div class="fsearch">
@@ -520,16 +200,12 @@ body{font-family:'DM Sans',system-ui,sans-serif;background:var(--ink);color:var(
     <div class="list-scroll" id="ls"></div>
   </div>
 
-  <!-- DETAIL -->
   <div class="detail-col" id="dc">
-
     <div class="d-empty" id="de">
       <div class="d-empty-stat" id="bigN">—</div>
       <div class="d-empty-label">200+ international launches. 23 countries. £14m budget.<br>Select an opportunity to build your outreach.</div>
     </div>
-
     <div class="d-inner" id="di">
-
       <div class="d-head">
         <div class="d-co" id="dCo"></div>
         <div class="d-role" id="dRole"></div>
@@ -548,19 +224,15 @@ body{font-family:'DM Sans',system-ui,sans-serif;background:var(--ink);color:var(
           </button>
         </div>
       </div>
-
       <div class="d-body" id="db">
-
         <div class="d-section">
           <div class="d-section-hd">Situation</div>
           <p class="intel-para" id="dWhy"></p>
         </div>
-
         <div class="d-section" id="cSec">
           <div class="d-section-hd">Principals to contact</div>
           <div id="cList"></div>
         </div>
-
         <div class="d-section" id="draftSec" style="display:none">
           <div class="ai-think" id="aiThink">
             <div class="ai-think-dots"><span></span><span></span><span></span></div>
@@ -575,7 +247,6 @@ body{font-family:'DM Sans',system-ui,sans-serif;background:var(--ink);color:var(
             </button>
           </div>
         </div>
-
         <div class="d-section">
           <div class="d-section-hd">Track</div>
           <div class="status-row">
@@ -589,13 +260,11 @@ body{font-family:'DM Sans',system-ui,sans-serif;background:var(--ink);color:var(
           </div>
           <textarea class="notes-ta" id="dNotes" placeholder="Log calls made, what was said, next steps..." onchange="saveNote(this.value)"></textarea>
         </div>
-
       </div>
     </div>
   </div>
-</div><!-- /split -->
+</div>
 
-<!-- ADD MODAL -->
 <div class="modal-bg" id="modalBg" onclick="bgClick(event)">
   <div class="modal">
     <div class="modal-hd">Add opportunity</div>
@@ -636,6 +305,9 @@ body{font-family:'DM Sans',system-ui,sans-serif;background:var(--ink);color:var(
 </div>
 
 <script>
+// ── Single place to update if worker URL ever changes ──
+const AI = 'https://marcos-claude-proxy.stephen-00f.workers.dev';
+
 const PROFILE=`Marcos Georgiou — 20+ years senior hospitality transformation leader. Delivered 200+ international site launches at Deliveroo Editions in 2.5 years with £14m budget. Led Jamie's Italian international operations: 23 country openings, 28 UK openings. Expert in operating model design, rapid-scale governance, compliance, financial controls, embedding standards at pace across complex multi-site and multi-brand environments. Previously based in Amsterdam (YourKitchen, co-founder). Open to UK and European mandates, permanent and interim.`;
 
 const FLAG={UK:'🇬🇧',Ireland:'🇮🇪',Netherlands:'🇳🇱',Germany:'🇩🇪',France:'🇫🇷',Spain:'🇪🇸',Belgium:'🇧🇪',Italy:'🇮🇹',Europe:'🌍'};
@@ -647,40 +319,39 @@ const SDOT={'to-contact':'sd-tc',applied:'sd-ap',interview:'sd-in',closed:'sd-cl
 const SEED=[
   {id:1,title:"Interim COO / Turnaround Director",company:"TGI Fridays UK",location:"UK-wide",country:"UK",urgency:"hot",type:"turnaround",pe:"Interpath Advisory",status:"to-contact",notes:"",why:"Second administration Jan 2026. 49 sites, ~2,000 staff. Interpath exploring strategic options. Estate too large, menu too complex, service model broken — whoever acquires next needs a turnaround operator in week one. His experience stabilising distressed multi-site operations and rebuilding operating models under time pressure is exactly the brief.",contacts:[{name:"Blair Nimmo",role:"CEO, Interpath Advisory",email:"blair.nimmo@interpathadvisory.com",emailGuessed:true,linkedin:"https://www.linkedin.com/in/blair-nimmo-74a35a6/"},{name:"Phil Broad",role:"President, TGI Fridays International Franchising",email:null,emailGuessed:false,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Phil+Broad+TGI+Fridays"}],isNew:false},
   {id:2,title:"Operations Transformation Director",company:"Pizza Hut UK",location:"UK-wide",country:"UK",urgency:"hot",type:"turnaround",pe:"Yum! Brands",status:"to-contact",notes:"",why:"68 restaurants and 11 delivery sites closed in October 2025 administration. Yum! Brands acquired in pre-pack. 64 remaining sites being restructured toward delivery-first, asset-light model. This is a fundamental operating model redesign — governance, cost structure, service format, supplier relationships, all need rebuilding. His Deliveroo Editions delivery-first operating experience is a near-perfect match.",contacts:[{name:"Nicolas Burquier",role:"MD International, Yum! Brands",email:"nicolas.burquier@yum.com",emailGuessed:true,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Nicolas+Burquier+Yum+Brands"},{name:"Rhys Sherwood",role:"MD, FTI Consulting Restructuring",email:"rhys.sherwood@fticonsulting.com",emailGuessed:true,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Rhys+Sherwood+FTI+Consulting"}],isNew:false},
-  {id:3,title:"Interim Head of Operations",company:"BrewDog UK",location:"UK",country:"UK",urgency:"warm",type:"turnaround",pe:"Tilray Brands",status:"to-contact",notes:"",why:"Tilray acquired BrewDog brand and 11 surviving bars for £33m in March 2026. 38 bars closed, 484 jobs lost. Tilray is a Canadian cannabis and beverage company with no UK hospitality operational DNA. The surviving bar estate needs professionalising fast. New leadership team being assembled. A senior UK hospitality operator who can immediately impose structure and standards is a specific and urgent need.",contacts:[{name:"Irwin Simon",role:"CEO, Tilray Brands",email:"irwin.simon@tilray.com",emailGuessed:true,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Irwin+Simon+Tilray"},{name:"Clare Kennedy",role:"Partner, AlixPartners",email:"ckennedy@alixpartners.com",emailGuessed:true,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Clare+Kennedy+AlixPartners"}],isNew:false},
-  {id:4,title:"Operations Director — Estate Restructure",company:"Greene King",location:"UK",country:"UK",urgency:"warm",type:"turnaround",pe:"CKAsset (Hong Kong)",status:"to-contact",notes:"",why:"Selling 150 managed pubs and closing 20, announced March 2026. Converting the managed estate to a franchise and tenanted model. MD Zoe Bowley departed mid-restructure. This is a large-scale operating model conversion — governance frameworks, training programmes, handover protocols, franchise standards at scale. The kind of work Marcos did when Jamie's Italian moved into new markets: building the operating system that lets a brand travel.",contacts:[{name:"Nick Mackenzie",role:"CEO, Greene King",email:"nick.mackenzie@greeneking.co.uk",emailGuessed:true,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Nick+Mackenzie+Greene+King"}],isNew:false},
+  {id:3,title:"Interim Head of Operations",company:"BrewDog UK",location:"UK",country:"UK",urgency:"warm",type:"turnaround",pe:"Tilray Brands",status:"to-contact",notes:"",why:"Tilray acquired BrewDog brand and 11 surviving bars for £33m in March 2026. 38 bars closed, 484 jobs lost. Tilray is a Canadian cannabis and beverage company with no UK hospitality operational DNA. The surviving bar estate needs professionalising fast. A senior UK hospitality operator who can immediately impose structure and standards is a specific and urgent need.",contacts:[{name:"Irwin Simon",role:"CEO, Tilray Brands",email:"irwin.simon@tilray.com",emailGuessed:true,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Irwin+Simon+Tilray"},{name:"Clare Kennedy",role:"Partner, AlixPartners",email:"ckennedy@alixpartners.com",emailGuessed:true,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Clare+Kennedy+AlixPartners"}],isNew:false},
+  {id:4,title:"Operations Director — Estate Restructure",company:"Greene King",location:"UK",country:"UK",urgency:"warm",type:"turnaround",pe:"CKAsset (Hong Kong)",status:"to-contact",notes:"",why:"Selling 150 managed pubs and closing 20, announced March 2026. Converting the managed estate to a franchise and tenanted model. MD Zoe Bowley departed mid-restructure. This is a large-scale operating model conversion — governance frameworks, training programmes, handover protocols, franchise standards at scale.",contacts:[{name:"Nick Mackenzie",role:"CEO, Greene King",email:"nick.mackenzie@greeneking.co.uk",emailGuessed:true,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Nick+Mackenzie+Greene+King"}],isNew:false},
   {id:5,title:"COO / Transformation Director",company:"Azzurri Group",location:"UK",country:"UK",urgency:"warm",type:"pe-value",pe:"TowerBrook Capital Partners",status:"to-contact",notes:"",why:"Zizzi, ASK Italian, Coco di Mama, Boojum — and now rolling out Dave's Hot Chicken across 180 European sites simultaneously. Swung to a £2.7m operating loss in FY2025 on flat £303m revenues, hit by a £7m NI cost increase. Managing multi-brand complexity while executing a major international launch while the core business loses money is a genuine COO-level transformation brief.",contacts:[{name:"Steve Holmes",role:"CEO, Azzurri Group",email:"steve.holmes@azzurrigroup.co.uk",emailGuessed:true,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Steve+Holmes+Azzurri+Group"},{name:"Jonathan Bilzin",role:"MD, TowerBrook Capital Partners",email:null,emailGuessed:false,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Jonathan+Bilzin+TowerBrook+Capital"}],isNew:false},
-  {id:6,title:"UK Operations Director",company:"Areas (TRGC acquisition)",location:"UK airports",country:"UK",urgency:"hot",type:"launch",pe:"Areas (Barcelona)",status:"to-contact",notes:"",why:"Spanish travel dining group Areas acquired TRG Concessions from The Restaurant Group in July 2026 — 38 F&B locations across 10 UK airports, 2,200 staff, €240m annual revenue. Their first ever UK operation. They have zero UK market knowledge, zero existing UK leadership team, and need an experienced UK hospitality operator embedded from day one to run the business and manage the integration. This landed six weeks ago.",contacts:[{name:"Óscar Vela",role:"Global CEO, Areas",email:"oscar.vela@areas.com",emailGuessed:true,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Oscar+Vela+Areas+CEO"}],isNew:false},
-  {id:7,title:"Global Head of Operations",company:"Dishoom",location:"London / New York",country:"UK",urgency:"warm",type:"launch",pe:"L Catterton",status:"to-contact",notes:"",why:"Dishoom took its first PE money from LVMH-backed L Catterton in August 2025, specifically to fund US expansion. NYC launch planned for 2026. 12 UK sites, never operated outside the UK. The challenge is building an international operating model that can carry Dishoom's extraordinary guest experience without diluting it. His Jamie's Italian 23-country experience — building operating models that travel without destroying what makes a brand special — is directly relevant.",contacts:[{name:"Brian Trollip",role:"CEO, Dishoom",email:"brian@dishoom.com",emailGuessed:true,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Brian+Trollip+Dishoom"},{name:"Shamil Thakrar",role:"Co-Founder, Dishoom",email:null,emailGuessed:false,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Shamil+Thakrar+Dishoom"}],isNew:false},
-  {id:8,title:"COO / Group Operations",company:"Arcturus Group",location:"London / UK",country:"UK",urgency:"warm",type:"scaleup",pe:"TriSpan Rising Stars",status:"to-contact",notes:"",why:"TriSpan combined Pho (46 sites), Rosa's Thai (45 sites, £10.75m fresh funding May 2026), and Mowgli (26 sites) into a ~120-site group in 2025. New group CEO Jason Cotta is in place. No group COO. Three separate operating models, three distinct cultures, three separate supply chains — someone needs to build the connective tissue across the portfolio without destroying what makes each brand work.",contacts:[{name:"Jason Cotta",role:"CEO, Arcturus Group",email:"jason.cotta@arcturusgroup.co.uk",emailGuessed:true,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Jason+Cotta+Arcturus"},{name:"Fady Abouchalache",role:"Founding Partner, TriSpan",email:null,emailGuessed:false,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Fady+Abouchalache+TriSpan"}],isNew:false},
-  {id:9,title:"Head of International Operations",company:"Flat Iron",location:"London / International",country:"UK",urgency:"warm",type:"launch",pe:"McWin Capital + TriSpan",status:"to-contact",notes:"",why:"McWin Capital and TriSpan acquired Flat Iron in September 2025 with an explicit international mandate — 'multi-national British champion' was the stated ambition. 20 UK sites, strong unit economics, no international operating model. His Deliveroo Editions rapid-launch playbook — building the operational system for a brand rollout, not just the first site — is directly transferable to what Flat Iron needs to do next.",contacts:[{name:"Tom Byng",role:"CEO, Flat Iron",email:"tom@flatironsteak.co.uk",emailGuessed:true,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Tom+Byng+Flat+Iron"},{name:"Harry Goss",role:"Partner, McWin Capital",email:null,emailGuessed:false,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Harry+Goss+McWin+Capital"}],isNew:false},
-  {id:10,title:"Operating Partner — F&B Portfolio",company:"TowerBrook Capital Partners",location:"London",country:"UK",urgency:"cool",type:"pe-value",pe:"Self",status:"to-contact",notes:"",why:"TowerBrook owns Azzurri Group — loss-making portfolio with a major European launch underway. A hands-on operating partner embedded alongside the management team is a specific and live need. Marcos as operating partner gives TowerBrook senior ops expertise across the portfolio without a permanent headcount addition.",contacts:[{name:"Jonathan Bilzin",role:"MD, TowerBrook Capital Partners",email:null,emailGuessed:false,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Jonathan+Bilzin+TowerBrook+Capital"}],isNew:false},
-  {id:11,title:"Operating Partner — Hospitality",company:"Breal Capital / Calveton",location:"London",country:"UK",urgency:"cool",type:"pe-value",pe:"Self",status:"to-contact",notes:"",why:"Owns Evolv Collection (formerly D&D London — Quaglino's, Skylon, Bluebird). Exited TGI Fridays in October 2025. Active acquirers of distressed hospitality assets — another deal is likely. Simon Wilkinson is their current operating partner but additional bandwidth is always needed when a new acquisition lands.",contacts:[{name:"Simon Wilkinson",role:"Operating Partner, Breal/Calveton",email:null,emailGuessed:false,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Simon+Wilkinson+Breal+Calveton"}],isNew:false},
-  {id:12,title:"Operator Contact — Next Distressed Deal",company:"AlixPartners",location:"London",country:"UK",urgency:"hot",type:"interim",pe:"Advisory",status:"to-contact",notes:"",why:"Administered BrewDog in March 2026. Clare Kennedy specifically called on leisure and hospitality operators to make contact in the aftermath. Being known to AlixPartners as an available turnaround operator is a pipeline move — they handle the next major UK F&B administration before it becomes public. First-mover advantage.",contacts:[{name:"Clare Kennedy",role:"Partner, AlixPartners",email:"ckennedy@alixpartners.com",emailGuessed:true,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Clare+Kennedy+AlixPartners"}],isNew:false},
-  {id:13,title:"Operator Contact — Next Distressed Deal",company:"Interpath Advisory",location:"London",country:"UK",urgency:"hot",type:"interim",pe:"Advisory",status:"to-contact",notes:"",why:"Advised TGI Fridays UK through December 2025 and January 2026. They handle the most complex UK hospitality restructures. Being registered with Interpath as an available turnaround operator positions Marcos for the next major UK F&B administration — there will be one. The pattern across casual dining since 2024 is consistent.",contacts:[{name:"Blair Nimmo",role:"CEO, Interpath Advisory",email:"blair.nimmo@interpathadvisory.com",emailGuessed:true,linkedin:"https://www.linkedin.com/in/blair-nimmo-74a35a6/"},{name:"David Baxendale",role:"Partner, Interpath Advisory",email:"david.baxendale@interpathadvisory.com",emailGuessed:true,linkedin:"https://www.linkedin.com/search/results/people/?keywords=David+Baxendale+Interpath"}],isNew:false},
-  {id:14,title:"COO / Permanent Operations Lead",company:"Eclective Hospitality Group",location:"Dublin",country:"Ireland",urgency:"hot",type:"turnaround",pe:"Cheyne Capital",status:"to-contact",notes:"",why:"Formerly Press Up Group — Ireland's largest hospitality group. Cheyne Capital took control via debt-for-equity swap in 2024. Went through examinership May–August 2025 with €2.5m cash injection. 24 Dublin venues, 850 staff: Elephant & Castle, Wowburger, Captain Americas, Dean Hotels. Patrick Sheehan was Chief Restructuring Officer. The business now needs a permanent operational leader. Cheyne Capital has the capital; the business needs the operator.",contacts:[{name:"Dave Mongan",role:"COO, Eclective Hospitality Group",email:"dave.mongan@eclective.ie",emailGuessed:true,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Dave+Mongan+Eclective+hospitality"},{name:"Cheyne Capital",role:"Controlling shareholder — contact via LinkedIn",email:null,emailGuessed:false,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Cheyne+Capital+hospitality+portfolio+director"}],isNew:false},
-  {id:15,title:"Head of Operations Ireland",company:"Boojum (Azzurri Group)",location:"Belfast / Dublin",country:"Ireland",urgency:"warm",type:"scaleup",pe:"Azzurri / TowerBrook",status:"to-contact",notes:"",why:"Ireland's number one Mexican fast-casual chain — 18 sites across the island of Ireland, now expanding into England under Azzurri ownership. Azzurri is under financial pressure and managing multiple brand priorities. A dedicated Ireland and expansion operations head who can drive the GB rollout is a specific gap, and a natural introduction into the Azzurri group via the Irish business.",contacts:[{name:"David Maxwell",role:"MD, Boojum",email:"david.maxwell@boojummex.com",emailGuessed:true,linkedin:"https://www.linkedin.com/search/results/people/?keywords=David+Maxwell+Boojum+MD"}],isNew:false},
-  {id:16,title:"Operations Director",company:"Supermac's",location:"Galway / Ireland-wide",country:"Ireland",urgency:"warm",type:"scaleup",pe:"Founder-owned (Pat McDonagh)",status:"to-contact",notes:"",why:"Ireland's largest indigenous fast food chain — 100+ sites nationwide, won Food Franchisor of the Year 2026. Founder Pat McDonagh is growth-focused; closed Northern Ireland in 2025 but stated intention to return. Active franchising programme. At this scale, operational infrastructure and consistency becomes the constraint on further growth — exactly Marcos's skillset.",contacts:[{name:"Pat McDonagh",role:"Founder & MD, Supermac's",email:"pat@supermacs.ie",emailGuessed:true,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Pat+McDonagh+Supermacs+founder"}],isNew:false},
-  {id:17,title:"Portfolio Operations Advisor",company:"Renatus Capital Partners",location:"Dublin",country:"Ireland",urgency:"cool",type:"pe-value",pe:"Self",status:"to-contact",notes:"",why:"Ireland's most active domestic PE firm — tracked 35 hospitality deals in 2024. They explicitly partner with management teams operationally, not just financially. Hospitality portfolio investments need a senior operational resource alongside the financial backing. A direct approach positioning Marcos as an available operating advisor across their hospitality portfolio.",contacts:[{name:"Conor Mehigan",role:"Partner, Renatus Capital Partners",email:"conor.mehigan@renatus.ie",emailGuessed:true,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Conor+Mehigan+Renatus+Capital"}],isNew:false},
-  {id:18,title:"Continental Europe — Head of Operations",company:"SSP Group",location:"London / Europe",country:"Europe",urgency:"hot",type:"turnaround",pe:"Listed (LON: SSPG)",status:"to-contact",notes:"",why:"SSP Group (Upper Crust, Millie's Cookies, 2,800+ outlets in 35 countries) posted a £12m operating loss in Continental Europe and announced a formal turnaround plan in May 2025 — exiting underperforming contracts, reducing overhead, streamlining outsourcing. A dedicated operations transformation leader for Continental Europe is a structural output of this restructure.",contacts:[{name:"Patrick Coveney",role:"CEO, SSP Group",email:"patrick.coveney@sspgroup.com",emailGuessed:true,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Patrick+Coveney+SSP+Group"}],isNew:false},
-  {id:19,title:"VP Operations Europe",company:"Big Mamma Group",location:"Paris / London / Europe",country:"France",urgency:"warm",type:"launch",pe:"L Catterton Europe",status:"to-contact",notes:"",why:"L Catterton Europe-backed Italian restaurant group expanding rapidly across Paris, London, Milan, Madrid and Amsterdam. High-volume theatrical restaurants built on exceptional hospitality standards. The operational infrastructure needed to scale internationally without diluting quality is exactly what his Jamie's Italian European rollout delivered — across several of these same cities.",contacts:[{name:"Victor Lugger",role:"Co-Founder & CEO, Big Mamma Group",email:"victor@bigmammagroup.com",emailGuessed:true,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Victor+Lugger+Big+Mamma+CEO"}],isNew:false},
-  {id:20,title:"Operations Lead — European Rebuild",company:"Vapiano",location:"Cologne / Europe",country:"Germany",urgency:"warm",type:"turnaround",pe:"Post-insolvency shareholder consortium",status:"to-contact",notes:"",why:"130+ restaurants across 25 countries, rebuilt post-insolvency under new shareholders. Executive Chairman Andrew Walker led the Eat. turnaround and spent 12 years at Pret a Manger — he will immediately recognise the value of a senior multi-site ops leader who has managed Jamie's Italian across Germany, Netherlands and France. Those markets are core to Vapiano's recovery.",contacts:[{name:"Andrew Walker",role:"Executive Chairman, Vapiano",email:"andrew.walker@vapiano.com",emailGuessed:true,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Andrew+Walker+Vapiano+Executive+Chairman"}],isNew:false},
-  {id:21,title:"COO / Operations Director",company:"Restaurant Company Europe",location:"Amsterdam",country:"Netherlands",urgency:"warm",type:"pe-value",pe:"Waterland Private Equity",status:"to-contact",notes:"",why:"Waterland PE-backed multi-brand hospitality group, approximately 3,000 employees, headquartered in Amsterdam. PE-backed growth platform expanding across Europe. His YourKitchen Amsterdam base and Deliveroo Editions European launch experience gives him immediate credibility in the Dutch market and relevant language for the Waterland conversation.",contacts:[{name:"Waterland Private Equity",role:"Managing Partner — hospitality portfolio",email:null,emailGuessed:false,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Waterland+Private+Equity+Amsterdam+hospitality+managing+partner"}],isNew:false},
-  {id:22,title:"Head of European Operations — Dave's Hot Chicken",company:"Azzurri Group",location:"UK / Europe",country:"Europe",urgency:"warm",type:"launch",pe:"TowerBrook Capital Partners",status:"to-contact",notes:"",why:"Azzurri signed a deal to open 180 Dave's Hot Chicken sites across 10 European countries via a JV model. First UK site opened December 2024; Birmingham and Manchester next. No European operating model exists for this rollout. His Deliveroo Editions 200+ international site launches — building the operating system, not just opening sites — is the closest comparable anywhere in the market.",contacts:[{name:"Steve Holmes",role:"CEO, Azzurri Group",email:"steve.holmes@azzurrigroup.co.uk",emailGuessed:true,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Steve+Holmes+Azzurri+Group"}],isNew:false},
-  {id:23,title:"Interim COO / Operating Partner",company:"Gusto Italian",location:"UK North",country:"UK",urgency:"warm",type:"turnaround",pe:"Cherry Equity Partners",status:"to-contact",notes:"",why:"Acquired via pre-pack administration in 2025, reduced from 13 to 7 restaurants. Cherry Equity Partners — a small specialist PE firm — now own a distressed casual dining asset that needs stabilising, repairing and preparing for exit. The mandate is classic: restore operational control, rebuild margin, document processes, strengthen the team.",contacts:[{name:"Cherry Equity Partners",role:"Managing Partner",email:null,emailGuessed:false,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Cherry+Equity+Partners+hospitality+Managing+Partner"}],isNew:false},
-  {id:24,title:"Ireland Market Entry — Operations",company:"TriSpan Portfolio",location:"Dublin",country:"Ireland",urgency:"cool",type:"launch",pe:"TriSpan Rising Stars",status:"to-contact",notes:"",why:"TriSpan's portfolio — Flat Iron, Pho, Rosa's Thai, Mowgli — contains multiple brands that would work strongly in the Irish market. Dublin is an obvious next move. Marcos has established Irish market credibility through existing client relationships. A proactive conversation with TriSpan about leading the Ireland market entry across the portfolio.",contacts:[{name:"Fady Abouchalache",role:"Founding Partner, TriSpan",email:null,emailGuessed:false,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Fady+Abouchalache+TriSpan"},{name:"Jason Cotta",role:"CEO, Arcturus Group",email:"jason.cotta@arcturusgroup.co.uk",emailGuessed:true,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Jason+Cotta+Arcturus"}],isNew:false},
-  {id:25,title:"VP / Head of Operations",company:"Karma Kitchen",location:"London / UK",country:"UK",urgency:"warm",type:"scaleup",pe:"Bain Capital",status:"to-contact",notes:"",why:"UK's largest ghost kitchen operator, Bain Capital-backed, multiple sites across the UK. His 200+ Deliveroo Editions international site launches is perhaps the single most relevant credential anywhere in the market for this role — he built the operating model for exactly this format at scale. CEO Eccie Newton is the right contact.",contacts:[{name:"Eccie Newton",role:"CEO, Karma Kitchen",email:"eccie@karmakitchen.co.uk",emailGuessed:true,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Eccie+Newton+Karma+Kitchen"}],isNew:false},
-  {id:26,title:"Operating Partner",company:"Imbiba",location:"London",country:"UK",urgency:"cool",type:"pe-value",pe:"Self",status:"to-contact",notes:"",why:"UK's most active leisure and hospitality-focused growth investor — portfolio includes Pizza Pilgrims, F1 Arcade, Farmer J, Clays, NQ64. They work hands-on with portfolio management teams. An operating partner who can provide senior operational expertise across multiple portfolio companies simultaneously as they scale.",contacts:[{name:"Darrel Connell",role:"Managing Partner, Imbiba",email:"darrel@imbiba.com",emailGuessed:true,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Darrel+Connell+Imbiba"}],isNew:false},
-  {id:27,title:"Operator Contact — Next Distressed Deal",company:"FTI Consulting",location:"London",country:"UK",urgency:"warm",type:"interim",pe:"Advisory",status:"to-contact",notes:"",why:"Administered Pizza Hut UK in October 2025. Active in UK hospitality restructuring. Being registered as an available turnaround operations resource with FTI's restructuring team is a forward-looking pipeline move — they will be appointed on the next major UK F&B administration.",contacts:[{name:"Rhys Sherwood",role:"MD, FTI Consulting Restructuring",email:"rhys.sherwood@fticonsulting.com",emailGuessed:true,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Rhys+Sherwood+FTI+Consulting"}],isNew:false},
-  {id:28,title:"Operator Contact — Irish Restructures",company:"PwC Ireland",location:"Dublin",country:"Ireland",urgency:"warm",type:"interim",pe:"Advisory",status:"to-contact",notes:"",why:"PwC Ireland — Declan McDonald — was appointed examiner to Workman's Club / Eclective Hospitality in May 2025. PwC Ireland are active across hospitality restructuring. Over 612 venues closed in the 12 months to October 2024. Being known to PwC Ireland's restructuring team positions Marcos for the next distressed Irish hospitality deal before it surfaces publicly.",contacts:[{name:"Declan McDonald",role:"Partner, PwC Ireland Restructuring",email:"declan.mcdonald@pwc.com",emailGuessed:true,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Declan+McDonald+PwC+Ireland+restructuring"}],isNew:false},
-  {id:29,title:"Head of Operations Europe",company:"Nando's",location:"London / Europe",country:"Europe",urgency:"cool",type:"launch",pe:"Founder-owned (Liberogroup)",status:"to-contact",notes:"",why:"500+ UK sites, global presence. Nando's periodically enters new European markets and needs senior operations leadership for each market entry — building the operating model, embedding brand standards, managing supplier relationships in a new regulatory and cultural environment. His Jamie's Italian 23-country experience is a direct match for exactly this kind of mandate.",contacts:[{name:"Phil Knight",role:"CEO, Nando's UK & Ireland",email:"phil.knight@nandos.co.uk",emailGuessed:true,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Phil+Knight+Nandos+CEO"}],isNew:false},
-  {id:30,title:"Operations Director",company:"Dean Hotel Group",location:"Dublin / Europe / US",country:"Ireland",urgency:"cool",type:"launch",pe:"Cheyne Capital",status:"to-contact",notes:"",why:"Dean Hotel brand valued at €355m and actively exploring expansion into Europe and the US. The hotel group is a separate growth story from the wider Eclective restructure. A boutique hotel and F&B concept that has never operated outside Ireland — the international operating model needs to be built from scratch. His experience carrying premium brand standards across 23 countries is the brief.",contacts:[{name:"Cheyne Capital",role:"Controlling shareholder",email:null,emailGuessed:false,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Cheyne+Capital+Dean+Hotel+hospitality+director"}],isNew:false}
+  {id:6,title:"UK Operations Director",company:"Areas (TRGC acquisition)",location:"UK airports",country:"UK",urgency:"hot",type:"launch",pe:"Areas (Barcelona)",status:"to-contact",notes:"",why:"Spanish travel dining group Areas acquired TRG Concessions from The Restaurant Group in July 2026 — 38 F&B locations across 10 UK airports, 2,200 staff, €240m annual revenue. Their first ever UK operation. Zero UK market knowledge, zero existing UK leadership team. This landed six weeks ago.",contacts:[{name:"Óscar Vela",role:"Global CEO, Areas",email:"oscar.vela@areas.com",emailGuessed:true,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Oscar+Vela+Areas+CEO"}],isNew:false},
+  {id:7,title:"Global Head of Operations",company:"Dishoom",location:"London / New York",country:"UK",urgency:"warm",type:"launch",pe:"L Catterton",status:"to-contact",notes:"",why:"Dishoom took its first PE money from LVMH-backed L Catterton in August 2025 to fund US expansion. NYC launch 2026. 12 UK sites, never operated outside the UK. His Jamie's Italian 23-country experience — building operating models that travel without destroying what makes a brand special — is directly relevant.",contacts:[{name:"Brian Trollip",role:"CEO, Dishoom",email:"brian@dishoom.com",emailGuessed:true,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Brian+Trollip+Dishoom"},{name:"Shamil Thakrar",role:"Co-Founder, Dishoom",email:null,emailGuessed:false,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Shamil+Thakrar+Dishoom"}],isNew:false},
+  {id:8,title:"COO / Group Operations",company:"Arcturus Group",location:"London / UK",country:"UK",urgency:"warm",type:"scaleup",pe:"TriSpan Rising Stars",status:"to-contact",notes:"",why:"TriSpan combined Pho (46 sites), Rosa's Thai (45 sites, £10.75m fresh funding May 2026), and Mowgli (26 sites) into a ~120-site group in 2025. New group CEO Jason Cotta is in place. No group COO. Three separate operating models, three distinct cultures — someone needs to build the connective tissue across the portfolio.",contacts:[{name:"Jason Cotta",role:"CEO, Arcturus Group",email:"jason.cotta@arcturusgroup.co.uk",emailGuessed:true,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Jason+Cotta+Arcturus"},{name:"Fady Abouchalache",role:"Founding Partner, TriSpan",email:null,emailGuessed:false,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Fady+Abouchalache+TriSpan"}],isNew:false},
+  {id:9,title:"Head of International Operations",company:"Flat Iron",location:"London / International",country:"UK",urgency:"warm",type:"launch",pe:"McWin Capital + TriSpan",status:"to-contact",notes:"",why:"McWin Capital and TriSpan acquired Flat Iron in September 2025 with an explicit international mandate. 20 UK sites, strong unit economics, no international operating model. His Deliveroo Editions rapid-launch playbook is directly transferable.",contacts:[{name:"Tom Byng",role:"CEO, Flat Iron",email:"tom@flatironsteak.co.uk",emailGuessed:true,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Tom+Byng+Flat+Iron"},{name:"Harry Goss",role:"Partner, McWin Capital",email:null,emailGuessed:false,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Harry+Goss+McWin+Capital"}],isNew:false},
+  {id:10,title:"Operating Partner — F&B Portfolio",company:"TowerBrook Capital Partners",location:"London",country:"UK",urgency:"cool",type:"pe-value",pe:"Self",status:"to-contact",notes:"",why:"TowerBrook owns Azzurri Group — loss-making portfolio with a major European launch underway. A hands-on operating partner embedded alongside the management team is a specific and live need.",contacts:[{name:"Jonathan Bilzin",role:"MD, TowerBrook Capital Partners",email:null,emailGuessed:false,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Jonathan+Bilzin+TowerBrook+Capital"}],isNew:false},
+  {id:11,title:"Operating Partner — Hospitality",company:"Breal Capital / Calveton",location:"London",country:"UK",urgency:"cool",type:"pe-value",pe:"Self",status:"to-contact",notes:"",why:"Owns Evolv Collection (formerly D&D London). Exited TGI Fridays October 2025. Active acquirers of distressed hospitality assets — another deal is likely. Simon Wilkinson is their current operating partner.",contacts:[{name:"Simon Wilkinson",role:"Operating Partner, Breal/Calveton",email:null,emailGuessed:false,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Simon+Wilkinson+Breal+Calveton"}],isNew:false},
+  {id:12,title:"Operator Contact — Next Distressed Deal",company:"AlixPartners",location:"London",country:"UK",urgency:"hot",type:"interim",pe:"Advisory",status:"to-contact",notes:"",why:"Administered BrewDog in March 2026. Clare Kennedy specifically called on leisure and hospitality operators to make contact. Being known to AlixPartners as an available turnaround operator is a pipeline move — they handle the next major UK F&B administration before it becomes public.",contacts:[{name:"Clare Kennedy",role:"Partner, AlixPartners",email:"ckennedy@alixpartners.com",emailGuessed:true,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Clare+Kennedy+AlixPartners"}],isNew:false},
+  {id:13,title:"Operator Contact — Next Distressed Deal",company:"Interpath Advisory",location:"London",country:"UK",urgency:"hot",type:"interim",pe:"Advisory",status:"to-contact",notes:"",why:"Advised TGI Fridays UK through December 2025 and January 2026. They handle the most complex UK hospitality restructures. Being registered with Interpath as an available turnaround operator positions Marcos for the next major UK F&B administration.",contacts:[{name:"Blair Nimmo",role:"CEO, Interpath Advisory",email:"blair.nimmo@interpathadvisory.com",emailGuessed:true,linkedin:"https://www.linkedin.com/in/blair-nimmo-74a35a6/"},{name:"David Baxendale",role:"Partner, Interpath Advisory",email:"david.baxendale@interpathadvisory.com",emailGuessed:true,linkedin:"https://www.linkedin.com/search/results/people/?keywords=David+Baxendale+Interpath"}],isNew:false},
+  {id:14,title:"COO / Permanent Operations Lead",company:"Eclective Hospitality Group",location:"Dublin",country:"Ireland",urgency:"hot",type:"turnaround",pe:"Cheyne Capital",status:"to-contact",notes:"",why:"Formerly Press Up Group — Ireland's largest hospitality group. Cheyne Capital took control via debt-for-equity swap. Went through examinership May–August 2025 with €2.5m cash injection. 24 Dublin venues, 850 staff. Patrick Sheehan was Chief Restructuring Officer. The business now needs a permanent operational leader. Cheyne has the capital; the business needs the operator.",contacts:[{name:"Dave Mongan",role:"COO, Eclective Hospitality Group",email:"dave.mongan@eclective.ie",emailGuessed:true,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Dave+Mongan+Eclective+hospitality"},{name:"Cheyne Capital",role:"Controlling shareholder — contact via LinkedIn",email:null,emailGuessed:false,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Cheyne+Capital+hospitality+portfolio+director"}],isNew:false},
+  {id:15,title:"Head of Operations Ireland",company:"Boojum (Azzurri Group)",location:"Belfast / Dublin",country:"Ireland",urgency:"warm",type:"scaleup",pe:"Azzurri / TowerBrook",status:"to-contact",notes:"",why:"Ireland's number one Mexican fast-casual chain — 18 sites across the island of Ireland, now expanding into England under Azzurri ownership. Azzurri is under financial pressure. A dedicated Ireland and expansion operations head is a specific gap.",contacts:[{name:"David Maxwell",role:"MD, Boojum",email:"david.maxwell@boojummex.com",emailGuessed:true,linkedin:"https://www.linkedin.com/search/results/people/?keywords=David+Maxwell+Boojum+MD"}],isNew:false},
+  {id:16,title:"Operations Director",company:"Supermac's",location:"Galway / Ireland-wide",country:"Ireland",urgency:"warm",type:"scaleup",pe:"Founder-owned (Pat McDonagh)",status:"to-contact",notes:"",why:"Ireland's largest indigenous fast food chain — 100+ sites nationwide, won Food Franchisor of the Year 2026. Active franchising programme. At this scale, operational infrastructure and consistency becomes the constraint on further growth.",contacts:[{name:"Pat McDonagh",role:"Founder & MD, Supermac's",email:"pat@supermacs.ie",emailGuessed:true,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Pat+McDonagh+Supermacs+founder"}],isNew:false},
+  {id:17,title:"Portfolio Operations Advisor",company:"Renatus Capital Partners",location:"Dublin",country:"Ireland",urgency:"cool",type:"pe-value",pe:"Self",status:"to-contact",notes:"",why:"Ireland's most active domestic PE firm — tracked 35 hospitality deals in 2024. They explicitly partner with management teams operationally. A direct approach positioning Marcos as an available operating advisor across their hospitality portfolio.",contacts:[{name:"Conor Mehigan",role:"Partner, Renatus Capital Partners",email:"conor.mehigan@renatus.ie",emailGuessed:true,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Conor+Mehigan+Renatus+Capital"}],isNew:false},
+  {id:18,title:"Continental Europe — Head of Operations",company:"SSP Group",location:"London / Europe",country:"Europe",urgency:"hot",type:"turnaround",pe:"Listed (LON: SSPG)",status:"to-contact",notes:"",why:"SSP Group (Upper Crust, Millie's Cookies, 2,800+ outlets in 35 countries) posted a £12m operating loss in Continental Europe and announced a formal turnaround plan in May 2025 — exiting underperforming contracts, reducing overhead, streamlining outsourcing.",contacts:[{name:"Patrick Coveney",role:"CEO, SSP Group",email:"patrick.coveney@sspgroup.com",emailGuessed:true,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Patrick+Coveney+SSP+Group"}],isNew:false},
+  {id:19,title:"VP Operations Europe",company:"Big Mamma Group",location:"Paris / London / Europe",country:"France",urgency:"warm",type:"launch",pe:"L Catterton Europe",status:"to-contact",notes:"",why:"L Catterton Europe-backed Italian restaurant group expanding rapidly across Paris, London, Milan, Madrid and Amsterdam. His Jamie's Italian European rollout — across several of these same cities — delivered exactly the operational infrastructure Big Mamma now needs.",contacts:[{name:"Victor Lugger",role:"Co-Founder & CEO, Big Mamma Group",email:"victor@bigmammagroup.com",emailGuessed:true,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Victor+Lugger+Big+Mamma+CEO"}],isNew:false},
+  {id:20,title:"Operations Lead — European Rebuild",company:"Vapiano",location:"Cologne / Europe",country:"Germany",urgency:"warm",type:"turnaround",pe:"Post-insolvency shareholder consortium",status:"to-contact",notes:"",why:"130+ restaurants across 25 countries, rebuilt post-insolvency. Executive Chairman Andrew Walker led the Eat. turnaround and spent 12 years at Pret a Manger — he will immediately recognise the value of a senior multi-site ops leader who has managed Jamie's Italian across Germany, Netherlands and France.",contacts:[{name:"Andrew Walker",role:"Executive Chairman, Vapiano",email:"andrew.walker@vapiano.com",emailGuessed:true,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Andrew+Walker+Vapiano+Executive+Chairman"}],isNew:false},
+  {id:21,title:"COO / Operations Director",company:"Restaurant Company Europe",location:"Amsterdam",country:"Netherlands",urgency:"warm",type:"pe-value",pe:"Waterland Private Equity",status:"to-contact",notes:"",why:"Waterland PE-backed multi-brand hospitality group, approximately 3,000 employees, headquartered in Amsterdam. His YourKitchen Amsterdam base and Deliveroo Editions European launch experience gives him immediate credibility in the Dutch market.",contacts:[{name:"Waterland Private Equity",role:"Managing Partner — hospitality portfolio",email:null,emailGuessed:false,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Waterland+Private+Equity+Amsterdam+hospitality+managing+partner"}],isNew:false},
+  {id:22,title:"Head of European Operations — Dave's Hot Chicken",company:"Azzurri Group",location:"UK / Europe",country:"Europe",urgency:"warm",type:"launch",pe:"TowerBrook Capital Partners",status:"to-contact",notes:"",why:"Azzurri signed a deal to open 180 Dave's Hot Chicken sites across 10 European countries via a JV model. No European operating model exists. His Deliveroo Editions 200+ international site launches is the closest comparable anywhere in the market.",contacts:[{name:"Steve Holmes",role:"CEO, Azzurri Group",email:"steve.holmes@azzurrigroup.co.uk",emailGuessed:true,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Steve+Holmes+Azzurri+Group"}],isNew:false},
+  {id:23,title:"Interim COO / Operating Partner",company:"Gusto Italian",location:"UK North",country:"UK",urgency:"warm",type:"turnaround",pe:"Cherry Equity Partners",status:"to-contact",notes:"",why:"Acquired via pre-pack administration in 2025, reduced from 13 to 7 restaurants. Cherry Equity Partners own a distressed casual dining asset that needs stabilising, repairing and preparing for exit.",contacts:[{name:"Cherry Equity Partners",role:"Managing Partner",email:null,emailGuessed:false,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Cherry+Equity+Partners+hospitality+Managing+Partner"}],isNew:false},
+  {id:24,title:"Ireland Market Entry — Operations",company:"TriSpan Portfolio",location:"Dublin",country:"Ireland",urgency:"cool",type:"launch",pe:"TriSpan Rising Stars",status:"to-contact",notes:"",why:"TriSpan's portfolio — Flat Iron, Pho, Rosa's Thai, Mowgli — contains multiple brands that would work strongly in the Irish market. Dublin is an obvious next move. A proactive conversation with TriSpan about leading the Ireland market entry across the portfolio.",contacts:[{name:"Fady Abouchalache",role:"Founding Partner, TriSpan",email:null,emailGuessed:false,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Fady+Abouchalache+TriSpan"},{name:"Jason Cotta",role:"CEO, Arcturus Group",email:"jason.cotta@arcturusgroup.co.uk",emailGuessed:true,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Jason+Cotta+Arcturus"}],isNew:false},
+  {id:25,title:"VP / Head of Operations",company:"Karma Kitchen",location:"London / UK",country:"UK",urgency:"warm",type:"scaleup",pe:"Bain Capital",status:"to-contact",notes:"",why:"UK's largest ghost kitchen operator, Bain Capital-backed. His 200+ Deliveroo Editions international site launches is perhaps the single most relevant credential in the market for this role — he built the operating model for exactly this format at scale.",contacts:[{name:"Eccie Newton",role:"CEO, Karma Kitchen",email:"eccie@karmakitchen.co.uk",emailGuessed:true,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Eccie+Newton+Karma+Kitchen"}],isNew:false},
+  {id:26,title:"Operating Partner",company:"Imbiba",location:"London",country:"UK",urgency:"cool",type:"pe-value",pe:"Self",status:"to-contact",notes:"",why:"UK's most active leisure and hospitality-focused growth investor — portfolio includes Pizza Pilgrims, F1 Arcade, Farmer J, Clays, NQ64. An operating partner who can provide senior operational expertise across multiple portfolio companies simultaneously as they scale.",contacts:[{name:"Darrel Connell",role:"Managing Partner, Imbiba",email:"darrel@imbiba.com",emailGuessed:true,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Darrel+Connell+Imbiba"}],isNew:false},
+  {id:27,title:"Operator Contact — Next Distressed Deal",company:"FTI Consulting",location:"London",country:"UK",urgency:"warm",type:"interim",pe:"Advisory",status:"to-contact",notes:"",why:"Administered Pizza Hut UK in October 2025. Active in UK hospitality restructuring. Being registered as an available turnaround operations resource with FTI's restructuring team is a forward-looking pipeline move.",contacts:[{name:"Rhys Sherwood",role:"MD, FTI Consulting Restructuring",email:"rhys.sherwood@fticonsulting.com",emailGuessed:true,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Rhys+Sherwood+FTI+Consulting"}],isNew:false},
+  {id:28,title:"Operator Contact — Irish Restructures",company:"PwC Ireland",location:"Dublin",country:"Ireland",urgency:"warm",type:"interim",pe:"Advisory",status:"to-contact",notes:"",why:"PwC Ireland — Declan McDonald — was appointed examiner to Workman's Club / Eclective Hospitality in May 2025. Over 612 venues closed in the 12 months to October 2024. Being known to PwC Ireland's restructuring team positions Marcos for the next distressed Irish hospitality deal.",contacts:[{name:"Declan McDonald",role:"Partner, PwC Ireland Restructuring",email:"declan.mcdonald@pwc.com",emailGuessed:true,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Declan+McDonald+PwC+Ireland+restructuring"}],isNew:false},
+  {id:29,title:"Head of Operations Europe",company:"Nando's",location:"London / Europe",country:"Europe",urgency:"cool",type:"launch",pe:"Founder-owned (Liberogroup)",status:"to-contact",notes:"",why:"500+ UK sites, global presence. Nando's periodically enters new European markets and needs senior operations leadership for each market entry. His Jamie's Italian 23-country experience is a direct match.",contacts:[{name:"Phil Knight",role:"CEO, Nando's UK & Ireland",email:"phil.knight@nandos.co.uk",emailGuessed:true,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Phil+Knight+Nandos+CEO"}],isNew:false},
+  {id:30,title:"Operations Director",company:"Dean Hotel Group",location:"Dublin / Europe / US",country:"Ireland",urgency:"cool",type:"launch",pe:"Cheyne Capital",status:"to-contact",notes:"",why:"Dean Hotel brand valued at €355m and actively exploring expansion into Europe and the US. A boutique hotel and F&B concept that has never operated outside Ireland — the international operating model needs to be built from scratch.",contacts:[{name:"Cheyne Capital",role:"Controlling shareholder",email:null,emailGuessed:false,linkedin:"https://www.linkedin.com/search/results/people/?keywords=Cheyne+Capital+Dean+Hotel+hospitality+director"}],isNew:false}
 ];
 
 let jobs=[],sel=null,statF='',urgF='',geoF='';
 
 function ini(n){return(n||'??').split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2)}
-function isEU(j){return j.country&&j.country!=='UK'&&j.country!=='Ireland'}
 function isNonUK(j){return j.country&&j.country!=='UK'}
 function flag(c){return FLAG[c]||'🌍'}
 
@@ -711,26 +382,9 @@ function flashNew(){
   if(n){el.textContent=n+' new';el.style.display='inline-block'}else el.style.display='none';
 }
 
-function filterScore(s){
-  statF=statF===s?'':s;urgF='';
-  document.querySelectorAll('.score').forEach(e=>e.classList.remove('on'));
-  const ids={'':'sc-all','to-contact':'sc-contact',applied:'sc-app',interview:'sc-int'};
-  if(ids[s])document.getElementById(ids[s]).classList.add('on');
-  render();
-}
-function filterUrgency(u){
-  urgF=urgF===u?'':u;statF='';
-  document.querySelectorAll('.score').forEach(e=>e.classList.remove('on'));
-  if(urgF)document.getElementById('sc-hot').classList.add('on');
-  render();
-}
-function filterGeo(g){
-  geoF=geoF===g?'':g;
-  document.querySelectorAll('.score').forEach(e=>e.classList.remove('on'));
-  if(geoF)document.getElementById('sc-eu').classList.add('on');
-  document.getElementById('fg').value=geoF==='Europe'?'Europe':geoF==='Ireland'?'Ireland':geoF==='UK'?'UK':'';
-  render();
-}
+function filterScore(s){statF=statF===s?'':s;urgF='';document.querySelectorAll('.score').forEach(e=>e.classList.remove('on'));const ids={'':'sc-all','to-contact':'sc-contact',applied:'sc-app',interview:'sc-int'};if(ids[s])document.getElementById(ids[s]).classList.add('on');render()}
+function filterUrgency(u){urgF=urgF===u?'':u;statF='';document.querySelectorAll('.score').forEach(e=>e.classList.remove('on'));if(urgF)document.getElementById('sc-hot').classList.add('on');render()}
+function filterGeo(g){geoF=geoF===g?'':g;document.querySelectorAll('.score').forEach(e=>e.classList.remove('on'));if(geoF)document.getElementById('sc-eu').classList.add('on');document.getElementById('fg').value=geoF==='Europe'?'Europe':geoF==='Ireland'?'Ireland':geoF==='UK'?'UK':'';render()}
 
 function render(){
   const q=document.getElementById('sq').value.toLowerCase();
@@ -744,19 +398,14 @@ function render(){
     const g=!fg||(fg==='UK'?j.country==='UK':fg==='Ireland'?j.country==='Ireland':fg==='Europe'?isNonUK(j):true);
     return m&&s&&u&&t&&g;
   });
-
   document.getElementById('sT').textContent=jobs.length;
   document.getElementById('sN').textContent=jobs.filter(j=>j.status==='to-contact').length;
   document.getElementById('sA').textContent=jobs.filter(j=>j.status==='applied').length;
   document.getElementById('sI').textContent=jobs.filter(j=>j.status==='interview').length;
   document.getElementById('sH').textContent=jobs.filter(j=>j.urgency==='hot').length;
   document.getElementById('sE').textContent=jobs.filter(j=>isNonUK(j)).length;
-
   const ls=document.getElementById('ls');
-  if(!f.length){
-    ls.innerHTML=`<div style="padding:48px 20px;text-align:center;color:var(--cream3);font-size:12px;font-weight:300;font-style:italic">No opportunities match the current filter</div>`;
-    return;
-  }
+  if(!f.length){ls.innerHTML=`<div style="padding:48px 20px;text-align:center;color:var(--cream3);font-size:12px;font-weight:300;font-style:italic">No opportunities match the current filter</div>`;return}
   ls.innerHTML=f.map(j=>`
     <div class="orow ${sel===j.id?'on':''} ${j.isNew?'fresh':''}" onclick="pick(${j.id})">
       ${j.isNew?'<div class="fresh-ring"></div>':'<div class="sdot '+SDOT[j.status]+'" style="position:absolute;top:18px;right:18px"></div>'}
@@ -772,13 +421,10 @@ function render(){
 }
 
 function pick(id){
-  sel=id;
-  const j=jobs.find(x=>x.id===id);if(!j)return;
+  sel=id;const j=jobs.find(x=>x.id===id);if(!j)return;
   if(j.isNew){j.isNew=false;save();flashNew();render();}else render();
-
   document.getElementById('de').style.display='none';
   const di=document.getElementById('di');di.style.display='flex';
-
   document.getElementById('dCo').textContent=j.company;
   document.getElementById('dRole').textContent=j.title;
   document.getElementById('dWhy').textContent=j.why;
@@ -786,24 +432,19 @@ function pick(id){
   document.getElementById('dSt').value=j.status;
   document.getElementById('draftSec').style.display='none';
   document.getElementById('drft').value='';
-
   const dm=document.getElementById('dMeta');
   dm.innerHTML=`
     <span class="chip ${j.urgency==='hot'?'chip-hot':j.urgency==='warm'?'chip-warm':'chip-cool'}">${j.urgency==='hot'?'Hot — act now':j.urgency==='warm'?'This month':'Pipeline'}</span>
     <span class="chip ${TCLS[j.type]}">${TLBL[j.type]}</span>
     <span style="font-size:12px;color:var(--cream3);font-weight:300">${flag(j.country)} ${j.country}${j.location?' · '+j.location:''}</span>
     ${j.pe&&j.pe!=='Self'&&j.pe!=='Advisory'?`<span style="font-size:12px;color:var(--cream3);font-weight:300">· ${j.pe}</span>`:''}`;
-
   drawContacts(j);
   document.getElementById('split').classList.add('mob-detail');
 }
 
 function drawContacts(j){
   const el=document.getElementById('cList');
-  if(!j.contacts||!j.contacts.length){
-    el.innerHTML=`<p class="no-contacts">No contacts identified yet — click "Find contacts" to have AI identify the right principals to approach.</p>`;
-    return;
-  }
+  if(!j.contacts||!j.contacts.length){el.innerHTML=`<p class="no-contacts">No contacts identified yet — click "Find contacts" to have AI identify the right principals to approach.</p>`;return}
   el.innerHTML=j.contacts.map(c=>`
     <div class="contact-row">
       <div class="c-av">${ini(c.name)}</div>
@@ -811,24 +452,21 @@ function drawContacts(j){
         <div class="c-name">${c.name}</div>
         <div class="c-title">${c.role||''}</div>
         <div class="c-links">
-          ${c.email?`
-            <a class="c-link email" href="mailto:${c.email}">
-              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-              ${c.email}
-              <span class="c-badge ${c.emailGuessed?'cb-guess':'cb-conf'}">${c.emailGuessed?'likely format':'confirmed'}</span>
-              <span class="c-copy" onclick="event.preventDefault();event.stopPropagation();navigator.clipboard.writeText('${c.email}')">
-                <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
-              </span>
-            </a>`:''}
-          ${c.linkedin?`
-            <a class="c-link li" href="${c.linkedin}" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
-              ${c.name.split(' ')[0]} on LinkedIn
-            </a>`:`
-            <a class="c-link li" href="https://www.linkedin.com/search/results/people/?keywords=${encodeURIComponent(c.name)}" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
-              Find ${c.name.split(' ')[0]} on LinkedIn
-            </a>`}
+          ${c.email?`<a class="c-link email" href="mailto:${c.email}">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            ${c.email}
+            <span class="c-badge ${c.emailGuessed?'cb-guess':'cb-conf'}">${c.emailGuessed?'likely format':'confirmed'}</span>
+            <span class="c-copy" onclick="event.preventDefault();event.stopPropagation();navigator.clipboard.writeText('${c.email}')">
+              <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+            </span>
+          </a>`:''}
+          ${c.linkedin?`<a class="c-link li" href="${c.linkedin}" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+            ${c.name.split(' ')[0]} on LinkedIn
+          </a>`:`<a class="c-link li" href="https://www.linkedin.com/search/results/people/?keywords=${encodeURIComponent(c.name)}" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+            Find ${c.name.split(' ')[0]} on LinkedIn
+          </a>`}
         </div>
       </div>
     </div>`).join('');
@@ -866,7 +504,7 @@ For each person provide: real full name, current title, email if publicly known 
 Respond ONLY with valid JSON array, no other text, no markdown:
 [{"name":"Full Name","role":"Current Title","email":"email or null","emailGuessed":true,"linkedin":"https://... or null"}]`;
   try{
-    const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-6',max_tokens:800,messages:[{role:'user',content:prompt}]})});
+    const r=await fetch(AI,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({max_tokens:800,messages:[{role:'user',content:prompt}]})});
     const d=await r.json();
     j.contacts=JSON.parse(d.content.map(b=>b.text||'').join('').replace(/```json|```/g,'').trim());
     save();drawContacts(j);
@@ -895,18 +533,17 @@ About Marcos: ${PROFILE}
 Situation: ${j.why}
 ${j.notes?'Additional context from Marcos: '+j.notes:''}
 
-Requirements — these are hard rules, not suggestions:
+Requirements — hard rules:
 - First line: "Subject: [specific subject line about their situation]"
 - Tone: one senior operator writing to another — confident, peer-to-peer, no deference
 - Opening sentence: something specific about what is happening at their company right now — not about Marcos
-- Do not open with Marcos talking about himself
 - Two short paragraphs: (1) why this moment matters operationally for them, (2) one or two specific credentials with a real number — 200+ launches, 23 countries, £14m budget
-- Close with a direct ask for a 15-minute call, no more
+- Close with a direct ask for a 15-minute call
 - Hard limit: 150 words in the body
-- Never use: "I hope this email finds you", "I am writing to", "passionate", "journey", "expertise", bullet points, lists of skills
+- Never use: "I hope this email finds you", "I am writing to", "passionate", "journey", bullet points, lists of skills
 - Sign off: Marcos Georgiou`;
   try{
-    const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-6',max_tokens:800,messages:[{role:'user',content:prompt}]})});
+    const r=await fetch(AI,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({max_tokens:800,messages:[{role:'user',content:prompt}]})});
     const d=await r.json();
     out.value=d.content.map(b=>b.text||'').join('');
   }catch(e){out.value='Error generating draft. Check your connection and try again.'}
@@ -914,11 +551,9 @@ Requirements — these are hard rules, not suggestions:
 }
 
 function copyDraft(){
-  const t=document.getElementById('drft').value;
-  if(!t)return;
+  const t=document.getElementById('drft').value;if(!t)return;
   navigator.clipboard.writeText(t);
-  const b=document.getElementById('cpyBtn');
-  const o=b.innerHTML;
+  const b=document.getElementById('cpyBtn');const o=b.innerHTML;
   b.innerHTML='<svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Copied';
   setTimeout(()=>b.innerHTML=o,1800);
 }
